@@ -1,0 +1,23 @@
+<section class="continents">
+  <header class="continents__header">
+    <h1>Continents</h1>
+    <p>{{ continents().length }} continents</p>
+  </header>
+
+  <div class="continents__grid">
+    @for (continent of continents(); track continent.id) {
+      <mat-card appearance="outlined" class="continent-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>public</mat-icon>
+          <mat-card-title>{{ continent.name }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ continent.countries.length }}
+            {{ continent.countries.length === 1 ? 'country' : 'countries' }}
+          </mat-card-subtitle>
+        </mat-card-header>
+      </mat-card>
+    } @empty {
+      <p class="continents__empty">No continents found.</p>
+    }
+  </div>
+</section>

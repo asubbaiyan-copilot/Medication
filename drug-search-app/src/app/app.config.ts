@@ -15,6 +15,8 @@ import { HttpLtcRepository } from './features/pharmacys/application/ports/http-l
 import { LtcRepository } from './features/pharmacys/services/ltc-repository';
 import { PharmacyDrugRepository } from './features/pharmacys/services/drug-repository';
 import { HttpPharmacyDrugRepository } from './features/pharmacys/application/ports/http-drug.repository';
+import { ContinentRepository } from './features/pharmacys/services/continent-repository';
+import { HttpContinentRepository } from './features/pharmacys/application/ports/http-continent.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,7 +27,8 @@ export const appConfig: ApplicationConfig = {
     { provide: PharmacyRepository, useClass: HttpPharmacyRepository},
     { provide: DocutrackRepository, useClass: HttpDocurackRepository },
     { provide: LtcRepository, useClass: HttpLtcRepository },
-    { provide: PharmacyDrugRepository, useClass: HttpPharmacyDrugRepository }
+    { provide: PharmacyDrugRepository, useClass: HttpPharmacyDrugRepository },
+    { provide: ContinentRepository, useClass: HttpContinentRepository }
     
   ]
 };

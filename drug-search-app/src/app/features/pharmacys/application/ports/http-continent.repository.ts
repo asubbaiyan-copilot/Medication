@@ -1,0 +1,25 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { firstValueFrom, map } from 'rxjs';
+import { APP_CONFIG } from '../../../../app-config.token';
+import { Continent, Country } from '../../domain/continent';
+import { ContinentRepository } from '../../services/continent-repository';
+
+@Injectable({ providedIn: 'root' })
+export class HttpContinentRepository extends ContinentRepository {
+  private readonly http = inject(HttpClient);
+  private readonly config = inject(APP_CONFIG);
+  private readonly apiUrl = `${this.config.apiBaseUrl}/continents`;
+
+  loadAll(): Promise<readonly Continent[]> {
+    return firstValueFrom(this.http.get<readonly Continent[]>(this.apiUrl));
+  }
+
+  loadCountries(continentId: string): Promise<readonly Country[]> {
+    return firstValueFrom(
+      this.http
+        .get<Continent>(`${this.apiUrl}/${encodeURIComponent(continentId)}`)
+        .pipe(map((continent) => continent.countries)),
+    );
+  }
+}

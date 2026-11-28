@@ -19,6 +19,8 @@ export const routes: Routes = [
   {
     path: 'entry/:id',
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    canDeactivate: [authGuard],
     loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
   },
   {
@@ -48,6 +50,13 @@ export const routes: Routes = [
   {
     path: 'view-page',
     loadComponent: () => import('./view-page/view-page').then(m => m.ViewPage)
+  },
+  {
+    path: 'continents',
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    canDeactivate: [authGuard],
+    loadComponent: () => import('./view-continent/view-continent').then(m => m.ViewContinent)
   },
   {
     path: 'view-menu',
