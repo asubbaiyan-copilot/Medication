@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { ViewPharmacySearchComponent } from './view-pharmacy-search-component/view-pharmacy-search-component';
 import { authGuard } from './auth-guard';
+import { confirmLeaveGuard } from './confirm-leave-guard'; 
 import { continentsResolverResolver } from './continents-resolver-resolver';
 import { countriesResolver } from './countries-resolver';
 
@@ -68,6 +69,7 @@ export const routes: Routes = [
         resolve: {
           countries: countriesResolver
         },
+        canDeactivate: [confirmLeaveGuard],
         loadComponent: () => import('./view-continent/view-countries/view-countries').then(m => m.ViewCountries)
       }
     ]
@@ -75,5 +77,9 @@ export const routes: Routes = [
   {
     path: 'view-menu',
     loadComponent: () => import('./view-menu/view-menu').then(m => m.ViewMenu)
+  },
+  {
+    path: '**',
+    loadComponent: () => import('./not-found/not-found').then(m => m.NotFoundComponent)
   }
 ];

@@ -1,11 +1,11 @@
 <mat-card appearance="outlined" class="countries">
   <mat-card-header>
-    <mat-card-title>{{ continentName }}</mat-card-title>
-    <mat-card-subtitle>{{ countries.length }} countries</mat-card-subtitle>
+    <mat-card-title>{{ continentName() }}</mat-card-title>
+    <mat-card-subtitle>{{ countries().length }} countries</mat-card-subtitle>
   </mat-card-header>
   <mat-card-content>
     <mat-list class="countries__list">
-      @for (country of countries; track country.id) {
+      @for (country of countries(); track country.id) {
         <mat-list-item>
           <span matListItemTitle>{{ country.name }}</span>
           <span matListItemLine>{{ country.id }}</span>
