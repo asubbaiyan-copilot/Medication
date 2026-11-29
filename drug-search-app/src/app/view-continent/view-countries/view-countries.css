@@ -1,0 +1,8 @@
+.countries {
+  margin-top: 1.5rem;
+}
+
+.countries__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}

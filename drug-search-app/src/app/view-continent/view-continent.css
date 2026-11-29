@@ -17,3 +17,13 @@
 .continents__empty {
   grid-column: 1 / -1;
 }
+
+.continent-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.continent-card a:hover,
+.continent-link--active {
+  text-decoration: underline;
+}
