@@ -23,6 +23,8 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     canDeactivate: [authGuard],
+    canActivateChild: [authGuard],
+    canDeactivate: [authGuard],
     loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
   },
   {
