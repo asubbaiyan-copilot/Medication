@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { ViewPharmacySearchComponent } from './view-pharmacy-search-component/view-pharmacy-search-component';
 import { authGuard } from './auth-guard';
+import { continentsResolverResolver } from './continents-resolver-resolver';
+import { countriesResolver } from './countries-resolver';
 
 export const routes: Routes = [
   {
@@ -56,7 +58,19 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     canDeactivate: [authGuard],
-    loadComponent: () => import('./view-continent/view-continent').then(m => m.ViewContinent)
+    resolve: {
+      continents: continentsResolverResolver
+    },
+    loadComponent: () => import('./view-continent/view-continent').then(m => m.ViewContinent),
+    children: [
+      {
+        path: ':continentId',
+        resolve: {
+          countries: countriesResolver
+        },
+        loadComponent: () => import('./view-continent/view-countries/view-countries').then(m => m.ViewCountries)
+      }
+    ]
   },
   {
     path: 'view-menu',

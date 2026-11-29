@@ -1,35 +1,33 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { signal } from '@angular/core';
-import { PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { ViewContinent } from './view-continent';
 
 describe('ViewContinent', () => {
-  let component: ViewContinent;
   let fixture: ComponentFixture<ViewContinent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ViewContinent],
       providers: [
+        provideRouter([]),
         {
-          provide: PharmacyServices,
+          provide: ActivatedRoute,
           useValue: {
-            continents: signal([
-              { id: 'asia', name: 'Asia', countries: [{ id: 'IN', name: 'India' }] },
-              { id: 'antarctica', name: 'Antarctica', countries: [] },
-            ]),
+            snapshot: {
+              data: {
+                continents: [
+                  { id: 'asia', name: 'Asia', countries: [{ id: 'IN', name: 'India' }] },
+                  { id: 'antarctica', name: 'Antarctica', countries: [] },
+                ],
+              },
+            },
           },
         },
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ViewContinent);
-    component = fixture.componentInstance;
     await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
   it('renders a card per continent with its country count', () => {
@@ -37,5 +35,10 @@ describe('ViewContinent', () => {
     expect(cards.length).toBe(2);
     expect(cards[0].textContent).toContain('1 country');
     expect(cards[1].textContent).toContain('0 countries');
+  });
+
+  it('links each continent name to its child route', () => {
+    const link = (fixture.nativeElement as HTMLElement).querySelector('mat-card a');
+    expect(link?.getAttribute('href')).toBe('/continents/asia');
   });
 });
