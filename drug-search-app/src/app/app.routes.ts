@@ -74,6 +74,7 @@ export const routes: Routes = [
       }
     ]
   },
+  
   {
     path: 'view-menu',
     loadComponent: () => import('./view-menu/view-menu').then(m => m.ViewMenu)

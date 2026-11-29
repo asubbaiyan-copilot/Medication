@@ -2,88 +2,51 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "🚀 Start Angular",
+      "label": "🚀 Angular - Start",
       "type": "shell",
-      "command": "npx ng serve",
+      "command": "npm start",
       "options": {
         "cwd": "${workspaceFolder}/drug-search-app"
       },
       "isBackground": true,
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "group": "development",
-        "clear": true
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Changes detected"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation (complete|failed)"
+          }
+        }
       }
     },
     {
-      "label": "🗄️ Start JSON Server",
-      "type": "shell",
-      "command": "npx json-server db.json",
-      "options": {
-        "cwd": "${workspaceFolder}/drug-search-app"
-      },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "group": "development",
-        "clear": true
-      }
-    },
-    {
-      "label": "🔥 Start Everything",
-      "dependsOn": [
-        "🚀 Start Angular",
-        "🗄️ Start JSON Server"
-      ],
-      "dependsOrder": "parallel",
-      "problemMatcher": []
-    },
-    {
-      "label": "🧪 Run Tests",
+      "label": "🧪 Angular - Test",
       "type": "shell",
       "command": "npm test",
       "options": {
         "cwd": "${workspaceFolder}/drug-search-app"
       },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Changes detected"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation (complete|failed)"
+          }
+        }
       }
     },
     {
-      "label": "🏗️ Build Angular",
-      "type": "shell",
-      "command": "npm run build",
-      "options": {
-        "cwd": "${workspaceFolder}/drug-search-app"
-      },
-      "problemMatcher": [],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      }
-    },
-    {
-      "label": "📦 npm install",
-      "type": "shell",
-      "command": "npm install",
-      "options": {
-        "cwd": "${workspaceFolder}/drug-search-app"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "🔍 Git Status",
+      "label": "🔍 Git - Status",
       "type": "shell",
       "command": "git status",
       "options": {
@@ -92,7 +55,34 @@
       "problemMatcher": []
     },
     {
-      "label": "🌿 Git Branches",
+      "label": "🌿 Git - Current Branch",
+      "type": "shell",
+      "command": "git branch --show-current",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🌳 Git - Local Branches",
+      "type": "shell",
+      "command": "git branch",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🌐 Git - Remote Branches",
+      "type": "shell",
+      "command": "git branch -r",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🌲 Git - Local + Remote Branches",
       "type": "shell",
       "command": "git branch -a",
       "options": {
@@ -101,9 +91,90 @@
       "problemMatcher": []
     },
     {
-      "label": "⬇️ Git Fetch",
+      "label": "🔗 Git - Tracking Info",
       "type": "shell",
-      "command": "git fetch origin",
+      "command": "git branch -vv",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔄 Git - Fetch & Prune",
+      "type": "shell",
+      "command": "git fetch origin --prune",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📥 Git - Pull Current Branch",
+      "type": "shell",
+      "command": "git pull",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "⬆️ Git - Push Current Branch",
+      "type": "shell",
+      "command": "git push",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📝 Git - Unstaged Changes",
+      "type": "shell",
+      "command": "git diff",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📋 Git - Staged Changes",
+      "type": "shell",
+      "command": "git diff --staged",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "➕ Git - Stage All",
+      "type": "shell",
+      "command": "git add -A",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "✅ Git - Stage + Status",
+      "type": "shell",
+      "command": "git add -A && git status",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📜 Git - Recent History",
+      "type": "shell",
+      "command": "git log --oneline -10",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🌲 Git - Visual History",
+      "type": "shell",
+      "command": "git log --oneline --graph --decorate --all",
       "options": {
         "cwd": "${workspaceFolder}"
       },
