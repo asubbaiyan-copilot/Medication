@@ -5,6 +5,8 @@ import { Auth } from './auth';
 export class AuthState {
   private readonly loginState = signal(false);
   readonly loggedIn = this.loginState.asReadonly();
+  //duplicate of login state in auth service
+  // Reference to the Auth service to manage admin state
   readonly authservices = inject(Auth); 
 
 
