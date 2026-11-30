@@ -4,6 +4,7 @@ import { authGuard } from './auth-guard';
 import { confirmLeaveGuard } from './confirm-leave-guard'; 
 import { continentsResolverResolver } from './continents-resolver-resolver';
 import { countriesResolver } from './countries-resolver';
+import { adminMatchGuard } from './admin-match-guard';
 
 export const routes: Routes = [
   {
@@ -79,7 +80,17 @@ export const routes: Routes = [
     path: 'view-menu',
     loadComponent: () => import('./view-menu/view-menu').then(m => m.ViewMenu)
   },
+
   {
+    path: 'dashboard',
+    canMatch: [adminMatchGuard], // Only allow admin users to access this route
+    loadComponent: () => import('./admin-dashboard/admin-dashboard').then(m => m.AdminDashboard)
+  },
+  {
+    path: 'dashboard', // Regular dashboard for non-admin users
+    loadComponent: () => import('./regular-dashboard/regular-dashboard').then(m => m.RegularDashboard)
+  },
+    {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then(m => m.NotFoundComponent)
   }
