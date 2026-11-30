@@ -1,10 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { Continent, Country } from '../../features/pharmacys/domain/continent';
-import { map } from 'rxjs/internal/operators/map';
-import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [MatCardModule, MatListModule],
@@ -13,20 +10,22 @@ import { toSignal } from '@angular/core/rxjs-interop';
   templateUrl: './view-countries.html',
 })
 export class ViewCountries {
-  private readonly route = inject(ActivatedRoute);
-  private readonly continents = this.route.parent!.snapshot.data['continents'] as readonly Continent[];
+  // Required inputs for the component
+  // Comes from route:
+  // path: ':continentId'
+  readonly continentId =  input.required<string>();
 
-readonly continentId = toSignal(
-    this.route.paramMap.pipe(
-      map(params => params.get('continentId'))
-    )
-  );  
+  // Comes from:
+  // resolve: { countries: countriesResolver }
+  readonly countries = input.required<readonly Country[]>();
 
-  readonly countries = computed(() =>
-    this.continents.find(c => c.id === this.continentId())?.countries ?? []
-  );
+  // Optional if you also bind/provide continents
+  readonly continents =
+    input.required<readonly Continent[]>();
+  
+  readonly continentName = computed(() => {
+    const continent = this.continents().find(c => c.id === this.continentId());
+    return continent ? continent.name : '';
+  });
 
- readonly continentName = computed(() =>
-  this.continents.find(c => c.id === this.continentId())?.name ?? ''
-);
 }

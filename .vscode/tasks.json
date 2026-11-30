@@ -2,6 +2,30 @@
   "version": "2.0.0",
   "tasks": [
     {
+  "label": "🗄️ JSON Server - Start",
+  "type": "shell",
+  "command": "npx json-server db.json",
+  "options": {
+    "cwd": "${workspaceFolder}/drug-search-app"
+  },
+  "isBackground": true,
+  "problemMatcher": [],
+  "presentation": {
+    "reveal": "always",
+    "panel": "dedicated",
+    "group": "development"
+  }
+},
+{
+  "label": "🔥 Start Everything",
+  "dependsOn": [
+    "🚀 Angular - Start",
+    "🗄️ JSON Server - Start"
+  ],
+  "dependsOrder": "parallel",
+  "problemMatcher": []
+},
+    {
       "label": "🚀 Angular - Start",
       "type": "shell",
       "command": "npm start",
