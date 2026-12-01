@@ -1,13 +1,14 @@
 using Medication.Api.Models;
 using Medication.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 namespace Medication.Api.Controllers;
 [ApiController]
+[Authorize]
 [Route("api/drugs")]
-public sealed class DrugsController : ControllerBase
+public sealed class DrugsController(IJsonDatabaseService databaseService) : ControllerBase
 {
-    private readonly IJsonDatabaseService _databaseService;
-    public DrugsController(IJsonDatabaseService databaseService) => _databaseService = databaseService;
+    private readonly IJsonDatabaseService _databaseService = databaseService;
 
     [HttpGet]
     public async Task<ActionResult<List<MedicationDto>>> GetAll(CancellationToken cancellationToken)
