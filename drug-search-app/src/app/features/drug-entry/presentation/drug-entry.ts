@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../../services/authjwt';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DrugCardComponent } from './components/drug-card/drug-card';
 import { DrugEntryStore } from './state/drug-entry.store';
@@ -19,6 +20,8 @@ export class DrugEntryComponent {
 
   private readonly route = inject(ActivatedRoute);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   private readonly routeId = this.route.snapshot.paramMap.get('id');
   private readonly id = this.routeId === null ? null : String(this.routeId).trim();
@@ -62,5 +65,11 @@ export class DrugEntryComponent {
 
   removeDrug(): void {
     this.store.removeDrug();
+  }
+  logout(): void {
+    // Implement your logout logic here
+    this.authService.logout();
+    // Optionally, you can navigate to the login page after logout
+     this.router.navigate(['/login']);
   }
 }

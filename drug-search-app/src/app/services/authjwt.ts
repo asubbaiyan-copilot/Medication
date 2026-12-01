@@ -1,14 +1,15 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
-import { tap } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { tap } from 'rxjs';
 
 interface LoginResponse {
   token: string;
 }
-@Service()
-export class AuthjwtService {
 
-    private readonly http = inject(HttpClient);
+@Service()
+export class AuthService {
+
+  private readonly http = inject(HttpClient);
 
   private readonly apiUrl = 'http://localhost:5088/api';
   private readonly tokenKey = 'access_token';
@@ -18,6 +19,7 @@ export class AuthjwtService {
   );
 
   login(username: string, password: string) {
+
     return this.http
       .post<LoginResponse>(
         `${this.apiUrl}/auth/login`,
@@ -28,7 +30,12 @@ export class AuthjwtService {
       )
       .pipe(
         tap(response => {
-          this.setToken(response.token);
+          localStorage.setItem(
+            this.tokenKey,
+            response.token
+          );
+
+          this.isLoggedIn.set(true);
         })
       );
   }
@@ -37,14 +44,12 @@ export class AuthjwtService {
     return localStorage.getItem(this.tokenKey);
   }
 
-  private setToken(token: string): void {
-    localStorage.setItem(this.tokenKey, token);
-    this.isLoggedIn.set(true);
-  }
-
   logout(): void {
     localStorage.removeItem(this.tokenKey);
     this.isLoggedIn.set(false);
+    console.log('User logged out');
+    console.log('Logged out');
+    console.log('Token:', localStorage.getItem(this.tokenKey));
+    console.log('isLoggedIn:', this.isLoggedIn())
   }
-
 }

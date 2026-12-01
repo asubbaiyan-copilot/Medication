@@ -17,14 +17,17 @@ export const routes: Routes = [
     loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
   },
   {
+    path: 'login',
+    loadComponent: () => import('./login-component/login-component').then(m => m.LoginComponent)
+  },
+  {
     path: 'drugs',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/drugs/presentation/drugs').then(m => m.DrugsComponent)
   },
   {
     path: 'entry/:id',
     canActivate: [authGuard],
-    canActivateChild: [authGuard],
-    canDeactivate: [authGuard],
     loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
   },
   {
