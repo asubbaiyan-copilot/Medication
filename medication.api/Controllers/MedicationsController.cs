@@ -3,11 +3,11 @@ using Medication.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 namespace Medication.Api.Controllers;
 [ApiController]
-[Route("api/medications")]
-public sealed class MedicationsController : ControllerBase
+[Route("api/drugs")]
+public sealed class DrugsController : ControllerBase
 {
     private readonly IJsonDatabaseService _databaseService;
-    public MedicationsController(IJsonDatabaseService databaseService) => _databaseService = databaseService;
+    public DrugsController(IJsonDatabaseService databaseService) => _databaseService = databaseService;
 
     [HttpGet]
     public async Task<ActionResult<List<MedicationDto>>> GetAll(CancellationToken cancellationToken)
