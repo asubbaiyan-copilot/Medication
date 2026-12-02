@@ -21,7 +21,7 @@ import { HttpContinentRepository } from './features/pharmacys/application/ports/
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration(),
+    provideClientHydration(),
     provideHttpClient( withInterceptors([logInterceptor]) ),
     { provide: DrugRepository, useClass: HttpDrugRepository },
     { provide: PharmacyRepository, useClass: HttpPharmacyRepository},

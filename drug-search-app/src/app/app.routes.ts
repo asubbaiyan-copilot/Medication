@@ -9,6 +9,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    title: 'Home',
     loadComponent: () => import('./home').then(m => m.HomeComponent)
   },
   {
@@ -27,10 +28,12 @@ export const routes: Routes = [
   },
   {
     path: 'login',
+    title: 'Login',
     loadComponent: () => import('./login-component/login-component').then(m => m.LoginComponent)
   },
   {
     path: 'drugs',
+    title: 'Drugs',
     canActivate: [authGuard],
     loadChildren: () => import('./drug.routes').then(m => m.DRUG_ROUTES)
   },
@@ -40,14 +43,17 @@ export const routes: Routes = [
   },
   {
     path: 'pharmacies',
+    title: 'Pharmacies',
     loadComponent: () => import('./features/pharmacys/presentation/pharmacies/pharmacies').then(m => m.Pharmacies)
   } ,
   {
     path: 'template-form',
+    title: 'Template Form',
     loadComponent: () => import('./template-form/template-form').then(m => m.TemplateForm)
   },
   {
     path: 'reactive-form',
+    title: 'Reactive Form',
     loadComponent: () => import('./reactive-form/reactive-form').then(m => m.ReactiveForm)
   },
   {
@@ -56,10 +62,12 @@ export const routes: Routes = [
   },
   {
     path: 'material-form',
+    title: 'Material Form',
     loadComponent: () => import('./view-material-form/view-material-form').then(m => m.ViewMaterialForm)
   },
   {
     path: 'view-page',
+    title: 'View Page',
     loadComponent: () => import('./view-page/view-page').then(m => m.ViewPage)
   },
   {
@@ -70,6 +78,7 @@ export const routes: Routes = [
     resolve: {
       continents: continentsResolverResolver
     },
+    title: 'Continents',
     loadComponent: () => import('./view-continent/view-continent').then(m => m.ViewContinent),
     children: [
       {
@@ -78,6 +87,7 @@ export const routes: Routes = [
           countries: countriesResolver
         },
         canDeactivate: [confirmLeaveGuard],
+        title: 'Countries',
         loadComponent: () => import('./view-continent/view-countries/view-countries').then(m => m.ViewCountries)
       }
     ]
@@ -85,10 +95,12 @@ export const routes: Routes = [
   
   {
     path: 'view-menu',
+    title: 'View Menu',
     loadComponent: () => import('./view-menu/view-menu').then(m => m.ViewMenu)
   },
   {
     path: 'dashboard',
+    title: 'Dashboard',
     loadChildren: () => import('./drug.routes').then(m => m.DASHBOARD_ROUTES)
   },
     {
