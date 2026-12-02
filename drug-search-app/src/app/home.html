@@ -1,4 +1,15 @@
+<mat-form-field>
+  <mat-label>Drug ID</mat-label>
+
+  <input
+    matInput
+    type="number"
+    [formControl]="drugId">
+</mat-form-field>
 <button
+  mat-raised-button
+  color="primary"
+  [disabled]="!drugId.value"
   type="button"
   (click)="navigateToView()">
 go to view

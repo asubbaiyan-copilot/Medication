@@ -1,20 +1,27 @@
 import { AfterViewInit, Component, computed, effect, inject, signal, ViewChild, ViewEncapsulation } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { ChildCounter } from './features/pharmacys/child-counter/child-counter';
 import { MyCounterService } from './features/services/my-counter';
 import { interval, map } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { AuthState } from './auth-state';
+import { FormControl } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   templateUrl: './home.html',
   encapsulation: ViewEncapsulation.None,
-  imports: [ChildCounter],
+  imports: [ChildCounter, MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule],
   providers: [MyCounterService]
 })
 export class HomeComponent implements AfterViewInit{
+  drugId  =  new FormControl<number>(3, { nonNullable: true });
   newCounter:number = 0;
   readonly authState = inject(AuthState);
   demoCounter = signal(0);
@@ -40,11 +47,23 @@ export class HomeComponent implements AfterViewInit{
   }
   counterService: MyCounterService = inject(MyCounterService);
   router: Router = inject(Router);
+  route: ActivatedRoute = inject(ActivatedRoute);
 
+  ngOnInit() {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.drugId.setValue(Number(id));
+    }
+    console.log('HomeComponent initialized with id:', id);
+  }
   navigateToView() {
     // Implement your navigation logic here
     console.log('Navigating to view...');
-    this.router.navigate(['/entry/3']);
+    if (!this.drugId.value) {
+      console.error('Drug ID is not set');
+      return;
+    }
+    this.router.navigate(['/drugs', 'entry', this.drugId.value]);
   }
   constructor() {
     this.demoCounter.set(1);
