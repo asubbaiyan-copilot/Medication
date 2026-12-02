@@ -4,13 +4,22 @@ import { authGuard } from './auth-guard';
 import { confirmLeaveGuard } from './confirm-leave-guard'; 
 import { continentsResolverResolver } from './continents-resolver-resolver';
 import { countriesResolver } from './countries-resolver';
-import { adminMatchGuard } from './admin-match-guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./home').then(m => m.HomeComponent)
+  },
+  {
+    path: 'home',
+    redirectTo: '',
+    pathMatch: 'full'
+  },
+  {
+    path: 'medications',
+    redirectTo: 'drugs',
+    pathMatch: 'full'
   },
   {
     path: 'entry',
