@@ -18,10 +18,12 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
 
   const isDrugsApi =
     req.url.startsWith('http://localhost:5088/api/drugs');
+  
+  const isContientApi =
+    req.url.startsWith('http://localhost:5088/api/continents');
 
-  if (!token || !isDrugsApi) {
-    notificationService.error('No token or not a drugs API request.');
-    console.log('No token or not a drugs API request, passing through');
+  if (!token || (!isDrugsApi && !isContientApi)) {
+    console.log('No token or not a drugs or continents API request, passing through');
     return next(req);
   }
 
@@ -41,16 +43,16 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
           authJwtService.logout();
           // Optionally, redirect to login page or show a message to the user
           // For example, you could navigate to the login page:
-          router.navigate(['/login']);
+          router.navigate(['error/unauthorized']);
           notificationService.error('Unauthorized access. Please log in.');
           break;
         case 403:
           console.error('Forbidden error:', error);
           notificationService.error('Forbidden access.');
-          router.navigate(['/forbidden']);
+          router.navigate(['error/forbidden']);
           break;
         case 500:
-          router.navigate(['/server-error']);
+          router.navigate(['error/server-error']);
           notificationService.error('Internal server error.');
           console.error('Internal server error:', error);
           break;

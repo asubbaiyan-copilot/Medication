@@ -38,16 +38,8 @@ export const routes: Routes = [
     loadChildren: () => import('./drug.routes').then(m => m.DRUG_ROUTES)
   },
   {
-    path: 'unauthorized',
-    loadComponent: () => import('./unauthorized').then(m => m.UnauthorizedComponent)
-  },
-  {
-    path: 'forbidden',
-    loadComponent: () => import('./forbidden').then(m => m.ForbiddenComponent)
-  },
-  {
-    path: 'server-error',
-    loadComponent: () => import('./server-error').then(m => m.ServerErrorComponent)
+    path: 'error',
+    loadChildren: () => import('./drug.routes').then(m => m.ERROR_ROUTES)
   },
   {
     path: 'pharmacies',

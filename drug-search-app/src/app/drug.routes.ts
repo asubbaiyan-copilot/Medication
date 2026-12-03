@@ -31,5 +31,25 @@ const DASHBOARD_ROUTES: Routes = [
         .then(m => m.RegularDashboard)
   }
 ];
+const ERROR_ROUTES: Routes = [
+  {
+    path: 'forbidden',
+    loadComponent: () =>
+      import('./forbidden')
+        .then(m => m.ForbiddenComponent)
+  },
+  {
+    path: 'server-error',
+    loadComponent: () =>
+      import('./server-error')
+        .then(m => m.ServerErrorComponent)
+  },
+  {
+    path: 'unauthorized',
+    loadComponent: () =>
+      import('./unauthorized')
+        .then(m => m.UnauthorizedComponent)
+  }
+];
 
-export { DRUG_ROUTES, DASHBOARD_ROUTES };
+export { DRUG_ROUTES, DASHBOARD_ROUTES, ERROR_ROUTES };
