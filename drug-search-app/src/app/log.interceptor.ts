@@ -5,25 +5,26 @@ import { AuthService } from './services/authjwt';
 import { catchError } from 'rxjs/internal/operators/catchError';
 import { throwError } from 'rxjs/internal/observable/throwError';
 import { NotificationService } from './core/services/notification';
+import { APP_CONFIG } from './app-config.token';
  
 export const logInterceptor: HttpInterceptorFn = (req,next ) => {
      const authJwtService = inject(AuthService);
      const router = inject(Router);
      const notificationService = inject(NotificationService);
+     const config = inject(APP_CONFIG);
      
      const token = authJwtService.getToken();
   
   console.log('INTERCEPTOR URL:', req.url);
   console.log('INTERCEPTOR TOKEN:', token);
 
-  const isDrugsApi =
-    req.url.startsWith('http://localhost:5088/api/drugs');
-  
-  const isContientApi =
-    req.url.startsWith('http://localhost:5088/api/continents');
+  const requiresBearerToken = config.protectedApiEndpoints.some(endpoint =>
+    req.url.startsWith(`${config.apiBaseUrl}/${endpoint}`)
+  );
+  console.log('Requires Bearer Token:', requiresBearerToken);
 
-  if (!token || (!isDrugsApi && !isContientApi)) {
-    console.log('No token or not a drugs or continents API request, passing through');
+  if (!token || !requiresBearerToken) {
+    console.log('No token or bearer authentication not required, passing through');
     return next(req);
   }
 
@@ -45,6 +46,11 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
           // For example, you could navigate to the login page:
           router.navigate(['error/unauthorized']);
           notificationService.error('Unauthorized access. Please log in.');
+          break;
+        case 404:
+          console.error('Not found error:', error);
+          notificationService.error('Resource not found.');
+          router.navigate(['error/not-found']);
           break;
         case 403:
           console.error('Forbidden error:', error);

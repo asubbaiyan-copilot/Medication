@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import type { Observable } from 'rxjs';
 import type { Drug } from '../../domain/drug';
 import { increasePrice } from '../../domain/drug-rules';
 import { DrugRepository } from '../../application/ports/drug-repository';
@@ -23,6 +24,10 @@ export class DrugEntryStore {
         console.error('Failed to load drugs', error);
       },
     );
+  }
+  loadDrugById(id: string): Observable<Drug | null> {
+    this.loadError.set(null);
+    return this.repository.loadById(id);
   }
 
   addDrug(): void {

@@ -3,9 +3,13 @@ import { environment } from '../environments/environment';
 
 export interface AppConfig {
   apiBaseUrl: string;
+  protectedApiEndpoints: readonly string[];
 }
 
 export const APP_CONFIG = new InjectionToken<AppConfig>('APP_CONFIG', {
   providedIn: 'root',
-  factory: () => ({ apiBaseUrl: environment.apiBaseUrl }),
+  factory: () => ({
+    apiBaseUrl: environment.apiBaseUrl,
+    protectedApiEndpoints: environment.protectedApiEndpoints,
+  }),
 });

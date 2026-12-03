@@ -49,13 +49,6 @@ export class HomeComponent implements AfterViewInit{
   router: Router = inject(Router);
   route: ActivatedRoute = inject(ActivatedRoute);
 
-  ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.drugId.setValue(Number(id));
-    }
-    console.log('HomeComponent initialized with id:', id);
-  }
   navigateToView() {
     // Implement your navigation logic here
     console.log('Navigating to view...');
@@ -63,7 +56,7 @@ export class HomeComponent implements AfterViewInit{
       console.error('Drug ID is not set');
       return;
     }
-    this.router.navigate(['/drugs', 'entry', this.drugId.value]);
+    this.router.navigate(['/entry', this.drugId.value]);
   }
   constructor() {
     this.demoCounter.set(1);

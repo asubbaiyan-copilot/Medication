@@ -12,6 +12,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   console.log('Token:', authService.getToken());
   console.log('isLoggedIn:', authService.isLoggedIn());
 
+
   if (authService.isLoggedIn()) {
     console.log('User is logged in, allowing access');
     return true;

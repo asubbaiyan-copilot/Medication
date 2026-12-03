@@ -35,7 +35,18 @@ export const routes: Routes = [
     path: 'drugs',
     title: 'Drugs',
     canActivate: [authGuard],
-    loadChildren: () => import('./drug.routes').then(m => m.DRUG_ROUTES)
+    loadComponent: () => import('./features/drugs/presentation/drugs').then(m => m.DrugsComponent)
+  },
+  {
+    path: 'entry',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
+  },
+  {
+    path: 'entry/:id',
+    canActivate: [authGuard],
+    runGuardsAndResolvers: 'always',
+    loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
   },
   {
     path: 'error',

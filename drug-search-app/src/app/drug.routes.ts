@@ -1,21 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminMatchGuard } from './admin-match-guard';
 
-const DRUG_ROUTES: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('./features/drugs/presentation/drugs')
-        .then(m => m.DrugsComponent)
-  },
-  {
-    path: 'entry/:id',
-    loadComponent: () =>
-      import('./features/drug-entry/presentation/drug-entry')
-        .then(m => m.DrugEntryComponent)
-  }
-];
-
 const DASHBOARD_ROUTES: Routes = [
   {
     path: '',
@@ -52,4 +37,4 @@ const ERROR_ROUTES: Routes = [
   }
 ];
 
-export { DRUG_ROUTES, DASHBOARD_ROUTES, ERROR_ROUTES };
+export { DASHBOARD_ROUTES, ERROR_ROUTES };

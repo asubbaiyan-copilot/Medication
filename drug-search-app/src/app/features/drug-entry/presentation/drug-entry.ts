@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../../services/authjwt';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { switchMap } from 'rxjs';
 import { DrugCardComponent } from './components/drug-card/drug-card';
 import { DrugEntryStore } from './state/drug-entry.store';
 import { InOutChildSample } from '../../pharmacys/presentation/pharmacies/in-out-child-sample/in-out-child-sample';
@@ -27,12 +28,25 @@ export class DrugEntryComponent {
   private readonly id = this.routeId === null ? null : String(this.routeId).trim();
   readonly hasRouteId = this.id !== null && this.id !== '';
   readonly showAllRecords = signal(!this.hasRouteId);
-
-  constructor() {
-    const message = this.hasRouteId ? `Drug ID: ${this.id}` : 'No drug ID found in route';
-    this.snackBar.open(message, 'Close', { duration: 3000 });
+ 
+  ngOnInit(): void {
+    if (!this.hasRouteId) return;
+    console.log('Route ID:', this.id);
+    this.route.paramMap.pipe(
+      switchMap(params => {
+        const id = String(params.get('id')).trim();
+        return this.store.loadDrugById(id);
+      })
+    ).subscribe(drug => {
+      if (drug) {
+        this.drugs.set([drug]);
+      } 
+      // else will never come because inteceptor traps 404 errors and redirects
+    });
   }
 
+ 
+ 
   readonly filteredDrugs = computed(() => {
     const drugs = this.drugs();
     if (this.showAllRecords() || !this.hasRouteId) return drugs;

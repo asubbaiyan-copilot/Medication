@@ -1,6 +1,6 @@
 import { HttpClient, HttpInterceptor   } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { APP_CONFIG } from '../../../app-config.token';
 import type { Drug } from '../domain/drug';
 import { DrugRepository } from '../application/ports/drug-repository';
@@ -17,6 +17,8 @@ export class HttpDrugRepository extends DrugRepository {
   loadAll(): Promise<readonly Drug[]> {
     return firstValueFrom(this.http.get<readonly Drug[]>(this.apiUrl));
   }
-
+  loadById(id: string): Observable<Drug | null> {
+    return this.http.get<Drug | null>(`${this.apiUrl}/${id}`);
+  }
 
 }
