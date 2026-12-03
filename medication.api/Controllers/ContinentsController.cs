@@ -1,8 +1,10 @@
 using Medication.Api.Models;
 using Medication.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 namespace Medication.Api.Controllers;
 [ApiController]
+[Authorize]
 [Route("api/continents")]
 public sealed class ContinentsController : ControllerBase
 {

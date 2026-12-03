@@ -39,6 +39,16 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
   return next(authRequest).pipe(
     catchError((error) => {
       switch (error.status) {
+         case 0:
+        console.error(
+          'API unavailable or network error:',
+          error
+        );
+
+        notificationService.error(
+          'Unable to connect to the server. Please check that the API is running.'
+        );
+        break;
         case 401:
           console.error('Unauthorized error:', error);
           authJwtService.logout();
@@ -64,7 +74,7 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
           break;
         default:
           notificationService.error('An error occurred.');
-          console.error('HTTP error:', error);
+          console.error('HTTP error:', error,error.status);
       }
 
       return throwError(() => error);

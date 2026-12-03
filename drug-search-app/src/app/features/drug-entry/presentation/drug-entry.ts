@@ -6,8 +6,10 @@ import { switchMap } from 'rxjs';
 import { DrugCardComponent } from './components/drug-card/drug-card';
 import { DrugEntryStore } from './state/drug-entry.store';
 import { InOutChildSample } from '../../pharmacys/presentation/pharmacies/in-out-child-sample/in-out-child-sample';
+import {RouterLink} from '@angular/router';
+
 @Component({
-  imports: [DrugCardComponent, InOutChildSample],
+  imports: [DrugCardComponent, InOutChildSample, RouterLink],
   selector: 'app-drug-entry',
   styleUrls: ['./drug-entry.css'],
   templateUrl: './drug-entry.html',

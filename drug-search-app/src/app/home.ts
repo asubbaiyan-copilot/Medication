@@ -34,7 +34,10 @@ export class HomeComponent implements AfterViewInit{
   countObservable = signal(0);
   countObservable$ = toObservable(this.countObservable);
 
-
+  ngOnInit(): void {
+    this.drugId.setValue(Number(this.route.snapshot.queryParamMap.get('drugId')));
+  
+  }
   @ViewChild(ChildCounter)
   private childCounter!: ChildCounter;
   inc(){this.childCounter.increment()}
