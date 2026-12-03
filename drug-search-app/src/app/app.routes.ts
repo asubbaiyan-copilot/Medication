@@ -23,10 +23,6 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
   {
-    path: 'entry',
-    loadComponent: () => import('./features/drug-entry/presentation/drug-entry').then(m => m.DrugEntryComponent)
-  },
-  {
     path: 'login',
     title: 'Login',
     loadComponent: () => import('./login-component/login-component').then(m => m.LoginComponent)
