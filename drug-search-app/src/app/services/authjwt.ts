@@ -1,6 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
+import { NotificationService } from '../core/services/notification';
 
 interface LoginResponse {
   token: string;
@@ -10,6 +11,7 @@ interface LoginResponse {
 export class AuthService {
 
   private readonly http = inject(HttpClient);
+  private readonly notificationService = inject(NotificationService);
 
   private readonly apiUrl = 'http://localhost:5088/api';
   private readonly tokenKey = 'access_token';
@@ -29,13 +31,21 @@ export class AuthService {
         }
       )
       .pipe(
-        tap(response => {
-          localStorage.setItem(
-            this.tokenKey,
-            response.token
-          );
+        tap({
+          next: response => {
+            localStorage.setItem(
+              this.tokenKey,
+              response.token
+            );
 
-          this.isLoggedIn.set(true);
+            this.isLoggedIn.set(true);
+          },
+          error: error => {
+            console.error('Login failed', error);
+            this.notificationService.error(
+              'Login failed. Please check your credentials and try again.'
+            );
+          }
         })
       );
   }

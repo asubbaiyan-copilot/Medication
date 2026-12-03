@@ -42,6 +42,14 @@ export const routes: Routes = [
     loadComponent: () => import('./unauthorized').then(m => m.UnauthorizedComponent)
   },
   {
+    path: 'forbidden',
+    loadComponent: () => import('./forbidden').then(m => m.ForbiddenComponent)
+  },
+  {
+    path: 'server-error',
+    loadComponent: () => import('./server-error').then(m => m.ServerErrorComponent)
+  },
+  {
     path: 'pharmacies',
     title: 'Pharmacies',
     loadComponent: () => import('./features/pharmacys/presentation/pharmacies/pharmacies').then(m => m.Pharmacies)

@@ -1,11 +1,17 @@
 import type { HttpInterceptor, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from './services/authjwt';
+import { catchError } from 'rxjs/internal/operators/catchError';
+import { throwError } from 'rxjs/internal/observable/throwError';
+import { NotificationService } from './core/services/notification';
  
 export const logInterceptor: HttpInterceptorFn = (req,next ) => {
      const authJwtService = inject(AuthService);
-
-  const token = authJwtService.getToken();
+     const router = inject(Router);
+     const notificationService = inject(NotificationService);
+     
+     const token = authJwtService.getToken();
   
   console.log('INTERCEPTOR URL:', req.url);
   console.log('INTERCEPTOR TOKEN:', token);
@@ -14,6 +20,7 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
     req.url.startsWith('http://localhost:5088/api/drugs');
 
   if (!token || !isDrugsApi) {
+    notificationService.error('No token or not a drugs API request.');
     console.log('No token or not a drugs API request, passing through');
     return next(req);
   }
@@ -26,5 +33,34 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
     }
   });
 
-  return next(authRequest);
+  return next(authRequest).pipe(
+    catchError((error) => {
+      switch (error.status) {
+        case 401:
+          console.error('Unauthorized error:', error);
+          authJwtService.logout();
+          // Optionally, redirect to login page or show a message to the user
+          // For example, you could navigate to the login page:
+          router.navigate(['/login']);
+          notificationService.error('Unauthorized access. Please log in.');
+          break;
+        case 403:
+          console.error('Forbidden error:', error);
+          notificationService.error('Forbidden access.');
+          router.navigate(['/forbidden']);
+          break;
+        case 500:
+          router.navigate(['/server-error']);
+          notificationService.error('Internal server error.');
+          console.error('Internal server error:', error);
+          break;
+        default:
+          notificationService.error('An error occurred.');
+          console.error('HTTP error:', error);
+      }
+
+      return throwError(() => error);
+       
+    })
+  );
 };
