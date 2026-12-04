@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { debounceTime, distinct, distinctUntilChanged } from 'rxjs';  
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { startWith, map } from 'rxjs';
@@ -51,6 +52,8 @@ readonly searchText = toSignal(
  readonly filteredContinents$ =
   this.searchControlRxJs.valueChanges.pipe(
     startWith(''),
+    debounceTime(300),
+    distinctUntilChanged(),
     map(value =>
       this.continents.filter(continent =>
         continent.name.toLowerCase().startsWith(value.trim().toLowerCase())
