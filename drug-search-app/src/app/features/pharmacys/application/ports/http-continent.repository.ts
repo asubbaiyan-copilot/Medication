@@ -15,16 +15,21 @@ export class HttpContinentRepository extends ContinentRepository {
     return firstValueFrom(this.http.get<readonly Continent[]>(this.apiUrl));
   }
 
-  loadCountries(continentId: string): Promise<readonly Country[]> {
-    return firstValueFrom(
-      this.http
-        .get<Continent>(`${this.apiUrl}/${encodeURIComponent(continentId)}`)
-        .pipe(map((continent) => continent.countries)),
-    );
+  loadCountries(continentId: string): Observable<readonly Country[]> {
+    console.log(`Loading countries for continentId: ${continentId}`);
+    return this.http
+      .get<Continent>(
+          `${this.apiUrl}/${encodeURIComponent(continentId)}`
+        )
+      .pipe(
+        map((continent) => continent.countries)
+      );
   }
+  
  searchContinents(term: string): Observable<readonly Continent[]> {
 
   console.log(`Searching continents with term: ${term}`);
+ 
   return this.http.get<readonly Continent[]>(
     `${this.apiUrl}/search`,
     {

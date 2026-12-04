@@ -49,7 +49,7 @@ export class PharmacyServices {
         return this.continentRepository.loadAll();
     }
 
-    getCountries(continentId: string): Promise<readonly Country[]> {
+    getCountries(continentId: string): Observable<readonly Country[]> {
         return this.continentRepository.loadCountries(continentId);
     }
     searchContinents(term: string): Observable<readonly Continent[]> {
