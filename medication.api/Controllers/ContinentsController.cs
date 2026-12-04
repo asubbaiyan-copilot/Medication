@@ -18,6 +18,27 @@ public sealed class ContinentsController : ControllerBase
         var item = (await _databaseService.GetDatabaseAsync(ct)).Continents.FirstOrDefault(x => x.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         return item is null ? NotFound() : Ok(item);
     }
+    [HttpGet("search")]
+public async Task<ActionResult<IEnumerable<ContinentDto>>> ContinentSearch(
+        [FromQuery] string? term, CancellationToken ct)
+    {
+    var database =
+        await _databaseService.GetDatabaseAsync(ct);
+
+    if (string.IsNullOrWhiteSpace(term))
+    {
+        return Ok(database.Continents);
+    }
+
+    var results = database.Continents
+        .Where(x =>
+            x.Name.StartsWith(
+                term.Trim(),
+                StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    return Ok(results);
+    }
     [HttpGet("{continentId}/countries")]
     public async Task<ActionResult<List<CountryDto>>> GetCountries(string continentId, CancellationToken ct)
     {

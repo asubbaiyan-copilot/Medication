@@ -49,6 +49,10 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
           'Unable to connect to the server. Please check that the API is running.'
         );
         break;
+        case 400:
+          console.error('Bad request error:', error);
+          notificationService.error('Bad request.');
+          break;
         case 401:
           console.error('Unauthorized error:', error);
           authJwtService.logout();

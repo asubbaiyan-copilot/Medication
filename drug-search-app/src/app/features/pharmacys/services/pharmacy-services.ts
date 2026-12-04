@@ -10,6 +10,7 @@ import { Drug } from '../domain/drug';
 import { PharmacyDrugRepository } from './drug-repository';
 import { Continent, Country } from '../domain/continent';
 import { ContinentRepository } from './continent-repository';
+import { Observable } from 'rxjs';
  
 @Injectable({ providedIn: 'root' }) 
 export class PharmacyServices {
@@ -51,6 +52,7 @@ export class PharmacyServices {
     getCountries(continentId: string): Promise<readonly Country[]> {
         return this.continentRepository.loadCountries(continentId);
     }
-
- 
+    searchContinents(term: string): Observable<readonly Continent[]> {
+        return this.continentRepository.searchContinents(term);
+    }
 }

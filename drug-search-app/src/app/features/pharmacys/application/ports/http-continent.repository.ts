@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom, map } from 'rxjs';
+import { firstValueFrom, map, Observable } from 'rxjs';
 import { APP_CONFIG } from '../../../../app-config.token';
 import { Continent, Country } from '../../domain/continent';
 import { ContinentRepository } from '../../services/continent-repository';
@@ -22,4 +22,15 @@ export class HttpContinentRepository extends ContinentRepository {
         .pipe(map((continent) => continent.countries)),
     );
   }
+ searchContinents(term: string): Observable<readonly Continent[]> {
+
+  console.log(`Searching continents with term: ${term}`);
+  return this.http.get<readonly Continent[]>(
+    `${this.apiUrl}/search`,
+    {
+      params: { term }
+    }
+  );
+
+}
 }

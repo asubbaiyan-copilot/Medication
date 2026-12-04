@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { debounceTime, distinct, distinctUntilChanged } from 'rxjs';  
+import { debounceTime, distinct, distinctUntilChanged, filter, switchMap } from 'rxjs';  
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { startWith, map } from 'rxjs';
@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormControl , ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, MatFormFieldModule, MatInputModule, ReactiveFormsModule],
@@ -19,6 +20,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class ViewContinent {
   readonly route = inject(ActivatedRoute); 
+  readonly pharmacyServices = inject(PharmacyServices);
+  
   continents: readonly Continent[] = [];
 
   readonly searchControl = new FormControl('', {
@@ -51,13 +54,11 @@ readonly searchText = toSignal(
 
  readonly filteredContinents$ =
   this.searchControlRxJs.valueChanges.pipe(
-    startWith(''),
     debounceTime(300),
+    map(value => value.trim()),
     distinctUntilChanged(),
-    map(value =>
-      this.continents.filter(continent =>
-        continent.name.toLowerCase().startsWith(value.trim().toLowerCase())
+    switchMap(value =>
+      this.pharmacyServices.searchContinents(value)
       )
-    )
-  );
+    );
 }
