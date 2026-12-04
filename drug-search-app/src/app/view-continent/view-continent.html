@@ -3,6 +3,18 @@
     <h1>Continents</h1>
     <p>{{ continents.length }} continents</p>
   </header>
+    <mat-form-field appearance="outline">
+    <mat-label>Search continentRxJs</mat-label>
+
+    <mat-icon matPrefix>search</mat-icon>
+
+    <input
+      matInput
+      type="search"
+      placeholder="Enter continent RxJs name"
+      [formControl]="searchControlRxJs"
+      (input)="activeSearch.set('rxjs')">
+  </mat-form-field>
   <mat-form-field appearance="outline">
     <mat-label>Search continent</mat-label>
 
@@ -12,10 +24,17 @@
       matInput
       type="search"
       placeholder="Enter continent name"
-      [formControl]="searchControl">
+      [formControl]="searchControl"
+      (input)="activeSearch.set('signal')">
   </mat-form-field>
+
+  @let rxJsContinents = filteredContinents$ | async;
+  @let visibleContinents = activeSearch() === 'signal'
+    ? filteredContinents()
+    : (rxJsContinents ?? []);
+
   <div class="continents__grid">
-    @for (continent of filteredContinents(); track continent.id) {
+    @for (continent of visibleContinents; track continent.id) {
       <mat-card appearance="outlined" class="continent-card">
         <mat-card-header>
           <mat-icon mat-card-avatar>public</mat-icon>

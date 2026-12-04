@@ -7,9 +7,10 @@ import { DrugCardComponent } from './components/drug-card/drug-card';
 import { DrugEntryStore } from './state/drug-entry.store';
 import { InOutChildSample } from '../../pharmacys/presentation/pharmacies/in-out-child-sample/in-out-child-sample';
 import {RouterLink} from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [DrugCardComponent, InOutChildSample, RouterLink],
+  imports: [DrugCardComponent, InOutChildSample, RouterLink, MatIconModule],
   selector: 'app-drug-entry',
   styleUrls: ['./drug-entry.css'],
   templateUrl: './drug-entry.html',

@@ -41,4 +41,26 @@ describe('ViewContinent', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector('mat-card a');
     expect(link?.getAttribute('href')).toBe('/continents/asia');
   });
+
+  it('filters continents from the shared filteredContinents signal', async () => {
+    fixture.componentInstance.searchControl.setValue('ant');
+    await fixture.whenStable();
+
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('mat-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain('Antarctica');
+  });
+
+  it('uses the RxJS search when it is the latest input changed', async () => {
+    fixture.componentInstance.searchControl.setValue('asia');
+    fixture.componentInstance.activeSearch.set('signal');
+    fixture.componentInstance.searchControlRxJs.setValue('ant');
+    fixture.componentInstance.activeSearch.set('rxjs');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('mat-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain('Antarctica');
+  });
 });

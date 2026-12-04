@@ -1,7 +1,15 @@
 <main class="drug-entry">
-    <a  mat-raised-button routerLink="/"
-         [queryParams]="{ drugId: id }"
-    >Go to Home</a>
+<a
+  mat-raised-button
+  color="primary"
+  routerLink="/"
+  [queryParams]="{ drugId: id }"
+  aria-label="Back to Home with selected drug">
+  
+  <mat-icon>arrow_back</mat-icon>
+  Back to Home
+
+</a>
   <header>
     <h1>{{ title }}</h1>
     <button (click)="logout()">Logout</button>

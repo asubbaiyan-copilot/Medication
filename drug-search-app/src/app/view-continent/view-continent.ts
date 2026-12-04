@@ -1,6 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
+import { startWith, map } from 'rxjs';
 import { Continent } from '../features/pharmacys/domain/continent';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,7 +23,11 @@ export class ViewContinent {
   readonly searchControl = new FormControl('', {
     nonNullable: true
   });
-  
+  readonly searchControlRxJs = new FormControl('', {
+    nonNullable: true
+  });
+  readonly activeSearch = signal<'signal' | 'rxjs'>('signal');
+
  constructor() {
    this.continents = this.route.snapshot.data['continents'] as readonly Continent[];
 }
@@ -42,5 +47,14 @@ readonly searchText = toSignal(
      continent.name.toLowerCase().startsWith(searchTerm)
    );
  });  
-  
+
+ readonly filteredContinents$ =
+  this.searchControlRxJs.valueChanges.pipe(
+    startWith(''),
+    map(value =>
+      this.continents.filter(continent =>
+        continent.name.toLowerCase().startsWith(value.trim().toLowerCase())
+      )
+    )
+  );
 }
