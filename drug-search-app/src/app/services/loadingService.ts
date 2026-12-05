@@ -1,13 +1,17 @@
-import { Service, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 
 @Service()
 export class LoadingService {
 
-  readonly isLoading = signal<boolean> (false);
+  readonly isLoading =  computed(() => this.activeRequests() > 0);
+   private readonly activeRequests = signal(0);
 
   setLoading(loading: boolean) {
-    console.log('Setting loading to:', loading);
-    this.isLoading.set(loading);
+    this.activeRequests.update(count => count + 1);
+    console.log(
+      'Request started. Active requests:',
+      this.activeRequests()
+    );
   }
 
   getLoading() {
@@ -15,7 +19,10 @@ export class LoadingService {
     return this.isLoading();
   }
   hideLoading() {
-    console.log('Hiding loading');
-    this.isLoading.set(false);
+    this.activeRequests.update(count => Math.max(0, count - 1));
+     console.log(
+      'Request finished. Active requests:',
+      this.activeRequests()
+    );
   }
 }
