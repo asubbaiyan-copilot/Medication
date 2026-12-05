@@ -83,7 +83,7 @@ export class PharmacyServices {
         });
     }
 
-    getContinents(): Promise<readonly Continent[]> {
+    getContinents(): Observable<readonly Continent[]> {
         return this.continentRepository.loadAll();
     }
 

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom, map, Observable } from 'rxjs';
+import { firstValueFrom, map, Observable, of, catchError } from 'rxjs';
 import { APP_CONFIG } from '../../../../app-config.token';
 import { Continent, Country } from '../../domain/continent';
 import { ContinentRepository } from '../../services/continent-repository';
@@ -11,8 +11,17 @@ export class HttpContinentRepository extends ContinentRepository {
   private readonly config = inject(APP_CONFIG);
   private readonly apiUrl = `${this.config.apiBaseUrl}/continents`;
 
-  loadAll(): Promise<readonly Continent[]> {
-    return firstValueFrom(this.http.get<readonly Continent[]>(this.apiUrl));
+  loadAll(): Observable<readonly Continent[]> {
+    return this.http
+      .get<readonly Continent[]>
+          (this.apiUrl)
+      .pipe(
+        map((continents) => continents),
+        catchError((error) => {
+          console.error('Failed to load continents', error);
+          return of<readonly Continent[]>([]);
+        })
+      );
   }
 
   loadCountries(continentId: string): Observable<readonly Country[]> {
