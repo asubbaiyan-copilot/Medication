@@ -19,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrls: ['./view-continent.css'],
   templateUrl: './view-continent.html',
 })
+// Component for viewing continents with search functionality using both Angular signals and RxJs
 export class ViewContinent {
   readonly route = inject(ActivatedRoute); 
   readonly pharmacyServices = inject(PharmacyServices);
@@ -52,8 +53,11 @@ readonly searchText = toSignal(
      continent.name.toLowerCase().startsWith(searchTerm)
    );
  });  
+
+ // this signal indicates whether a search is currently in progress
  isSearching = signal(false);
 
+ // this observable filters the continents based on the search text from the RxJs search control
  readonly filteredContinents$ =
   this.searchControlRxJs.valueChanges.pipe(
     // tap is a side-effect operator that allows us to perform actions without affecting the stream itself
@@ -74,6 +78,7 @@ readonly searchText = toSignal(
         tap(results => console.log('Search results:', results)),
         // catchError handles any errors that occur during the search and returns an empty array instead
         catchError(() => of([])),
+        // tap is used here to set the isSearching signal to false after the search completes
         tap(() => this.isSearching.set(false))
       );
     })

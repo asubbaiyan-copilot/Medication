@@ -1,0 +1,35 @@
+<mat-form-field appearance="fill">
+  <mat-label>Continent</mat-label>
+  <input
+    matInput
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Asia">
+</mat-form-field>
+
+
+<mat-form-field appearance="fill">
+  <mat-label>Country</mat-label>
+  <input
+   matInput
+    type="text"
+    [formControl]="countryControl"
+    placeholder="India">
+</mat-form-field>
+
+
+@if (filteredContinents$ | async; as continents) {
+
+  @for (continent of continents; track continent.name) {
+
+    <h3>{{ continent.name }}</h3>
+
+    <ul>
+      @for (country of continent.countries; track country) {
+        <li>{{ country }}</li>
+      }
+    </ul>
+
+  }
+
+}
