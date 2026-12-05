@@ -3,6 +3,7 @@ import { provideRouter, withComponentInputBinding, withRouterConfig } from '@ang
 import { routes } from './app.routes';
 import { logInterceptor } from './log.interceptor';
 import { withInterceptors } from '@angular/common/http';
+import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
 import { DrugRepository } from './features/drug-entry/application/ports/drug-repository';
@@ -22,7 +23,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
-    provideHttpClient( withInterceptors([logInterceptor]) ),
+    provideHttpClient( withInterceptors([logInterceptor, loadingInterceptor]) ),
     { provide: DrugRepository, useClass: HttpDrugRepository },
     { provide: PharmacyRepository, useClass: HttpPharmacyRepository},
     { provide: DocutrackRepository, useClass: HttpDocurackRepository },

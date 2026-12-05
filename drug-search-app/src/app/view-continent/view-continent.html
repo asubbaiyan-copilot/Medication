@@ -1,4 +1,7 @@
 <section class="continents">
+  @if (loadingService.isLoading()) {
+      <mat-spinner diameter="40"></mat-spinner>
+    }
     <button
       mat-button
       [disabled]="isSearching()"

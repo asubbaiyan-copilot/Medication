@@ -7,14 +7,16 @@ import { Continent } from '../features/pharmacys/domain/continent';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormControl , ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
 import { MatButtonModule } from '@angular/material/button';
+import { LoadingService } from '../services/loadingService';
 
 @Component({
-  imports: [CommonModule, MatCardModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatButtonModule],
+  imports: [CommonModule, MatCardModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatButtonModule, MatProgressSpinnerModule],
   selector: 'app-view-continent',
   styleUrls: ['./view-continent.css'],
   templateUrl: './view-continent.html',
@@ -23,9 +25,12 @@ import { MatButtonModule } from '@angular/material/button';
 export class ViewContinent {
   readonly route = inject(ActivatedRoute); 
   readonly pharmacyServices = inject(PharmacyServices);
-  
+  readonly loadingService = inject(LoadingService);
+
   continents: readonly Continent[] = [];
 
+  readonly isLoading = this.loadingService.isLoading;
+  
   readonly searchControl = new FormControl('', {
     nonNullable: true
   });
@@ -64,7 +69,7 @@ readonly searchText = toSignal(
     tap(() => this.isSearching.set(true)),
     // startWith emits an initial value to trigger the search immediately
     startWith(''),
-    debounceTime(300),
+    debounceTime(3000),
     tap(value => console.log('Search value:', value)),
     // map transforms the emitted value to its trimmed version
     map(value => value.trim().toLowerCase()),
