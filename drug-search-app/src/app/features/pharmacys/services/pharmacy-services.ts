@@ -10,7 +10,7 @@ import { Drug } from '../domain/drug';
 import { PharmacyDrugRepository } from './drug-repository';
 import { Continent, Country } from '../domain/continent';
 import { ContinentRepository } from './continent-repository';
-import { Observable } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
  
 @Injectable({ providedIn: 'root' }) 
 export class PharmacyServices {
@@ -32,17 +32,31 @@ export class PharmacyServices {
     readonly drugs = this.drugList.asReadonly();
     readonly continents = this.continentList.asReadonly();
 
+    // called during service initialization to load all necessary data
     constructor() {
         this.loadPharmacies();
+        console.log('Loading pharmacies and related data');
     }
 
 
     private loadPharmacies() :void {
-        this.pharmacyRepository.loadAll().then((pharmacies) => this.pharmacys.set(pharmacies)).catch((error) => console.error(error));
-        this.docutrackRepository.loadAll().then((instances) => this.docutrackInstances.set(instances)).catch((error) => console.error(error));
-        this.ltcRepository.loadAll().then((ltcs) => this.ltcs.set(ltcs)).catch((error) => console.error(error));
-        this.drugRepository.loadAll().then((drugs) => this.drugList.set(drugs)).catch((error) => console.error(error));
-        this.continentRepository.loadAll().then((continents) => this.continentList.set(continents)).catch((error) => console.error(error));
+        forkJoin([
+            this.pharmacyRepository.loadAll(),
+            this.docutrackRepository.loadAll(),
+            this.ltcRepository.loadAll(),
+            this.drugRepository.loadAll(),
+            this.continentRepository.loadAll()
+        ]).subscribe({
+            next: ([pharmacies, docutrackInstances, ltcs, drugs, continents]) => {
+                this.pharmacys.set(pharmacies);
+                this.docutrackInstances.set(docutrackInstances);
+                this.ltcs.set(ltcs);
+                this.drugList.set(drugs);
+                this.continentList.set(continents);
+            },
+            error: (error) => console.error(error),
+            complete: () => console.log('All repositories loaded successfully')
+        });
     }
 
     getContinents(): Promise<readonly Continent[]> {
