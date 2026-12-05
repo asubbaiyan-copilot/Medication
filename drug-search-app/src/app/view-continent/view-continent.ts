@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { debounceTime, delay, distinct, distinctUntilChanged, filter, switchMap, tap, catchError, of, throwError, exhaustMap, concatMap } from 'rxjs';  
+import { debounceTime, distinctUntilChanged, switchMap, tap, catchError, of} from 'rxjs';  
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { startWith, map } from 'rxjs';
@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormControl , ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { PHARMACY_SERVICE, PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
+import { PHARMACY_SERVICE } from '../features/pharmacys/services/pharmacy-services';
 import { MatButtonModule } from '@angular/material/button';
 import { LoadingService } from '../services/loadingService';
 
