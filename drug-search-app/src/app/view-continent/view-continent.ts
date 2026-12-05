@@ -30,7 +30,7 @@ export class ViewContinent {
   continents: readonly Continent[] = [];
 
   readonly isLoading = this.loadingService.isLoading;
-  
+
   readonly searchControl = new FormControl('', {
     nonNullable: true
   });
@@ -69,7 +69,7 @@ readonly searchText = toSignal(
     tap(() => this.isSearching.set(true)),
     // startWith emits an initial value to trigger the search immediately
     startWith(''),
-    debounceTime(3000),
+    debounceTime(300),
     tap(value => console.log('Search value:', value)),
     // map transforms the emitted value to its trimmed version
     map(value => value.trim().toLowerCase()),

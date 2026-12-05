@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { LoadingService } from '../../services/loadingService';
-import { finalize } from 'rxjs/operators';
+import { delay, finalize } from 'rxjs';
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   
@@ -12,7 +12,10 @@ export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     finalize(() => {
       console.log('Finishing loading');
+      delay(20000);
+
       loadingService.hideLoading();
+      console.log('Loading finished');
     })
   );
 };
