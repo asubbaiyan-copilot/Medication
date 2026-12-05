@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, Signal, signal, InjectionToken } from '@angular/core';
 import { PharmacyRepository } from "./pharmacy-repository";
 import { DocutrackRepository } from "./docutrack-repository";
  
@@ -11,9 +11,25 @@ import { PharmacyDrugRepository } from './drug-repository';
 import { Continent, Country } from '../domain/continent';
 import { ContinentRepository } from './continent-repository';
 import { catchError, forkJoin, from, Observable, of } from 'rxjs';
+
+export interface IPharmacyServices {
+    readonly pharmacies: Signal<readonly Pharmacy[]>;
+    readonly docutrackInstancesList: Signal<readonly DocutrackInstance[]>;
+    readonly ltcInstances: Signal<readonly LtcInstance[]>;
+    readonly drugs: Signal<readonly Drug[]>;
+    readonly continents: Signal<readonly Continent[]>;
+
+    getContinents(): Observable<readonly Continent[]>;
+    getCountries(continentId: string): Observable<readonly Country[]>;
+    searchContinents(term: string): Observable<readonly Continent[]>;
+}
+    export const PHARMACY_SERVICE =
+        new InjectionToken<IPharmacyServices>(
+            'PHARMACY_SERVICE'
+  );
  
 @Injectable({ providedIn: 'root' }) 
-export class PharmacyServices {
+export class PharmacyServices implements IPharmacyServices {
     private readonly pharmacyRepository: PharmacyRepository = inject(PharmacyRepository);
     private readonly docutrackRepository: DocutrackRepository = inject(DocutrackRepository);
     private readonly ltcRepository: LtcRepository = inject(LtcRepository);

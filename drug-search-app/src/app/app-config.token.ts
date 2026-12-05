@@ -6,6 +6,8 @@ export interface AppConfig {
   protectedApiEndpoints: readonly string[];
 }
 
+// you need, factory if it calculation like dynamically generating the config based on environment or other conditions
+// otherwise use can usevalue provider instead of factory
 export const APP_CONFIG = new InjectionToken<AppConfig>('APP_CONFIG', {
   providedIn: 'root',
   factory: () => ({

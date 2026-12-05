@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormControl , ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
+import { PHARMACY_SERVICE, PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
 import { MatButtonModule } from '@angular/material/button';
 import { LoadingService } from '../services/loadingService';
 
@@ -24,7 +24,7 @@ import { LoadingService } from '../services/loadingService';
 // Component for viewing continents with search functionality using both Angular signals and RxJs
 export class ViewContinent {
   readonly route = inject(ActivatedRoute); 
-  readonly pharmacyServices = inject(PharmacyServices);
+  readonly pharmacyServices = inject(PHARMACY_SERVICE);
   readonly loadingService = inject(LoadingService);
 
   continents: readonly Continent[] = [];

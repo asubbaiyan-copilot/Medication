@@ -1,4 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, Type } from '@angular/core';
+import { PHARMACY_SERVICE, PharmacyServices } from './features/pharmacys/services/pharmacy-services';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 import { logInterceptor } from './log.interceptor';
@@ -35,6 +36,7 @@ export const appConfig: ApplicationConfig = {
         withRouterConfig({
           paramsInheritanceStrategy: 'always'
         })
-      )
+      ),
+      { provide: PHARMACY_SERVICE, useClass: PharmacyServices }
   ]
 };
