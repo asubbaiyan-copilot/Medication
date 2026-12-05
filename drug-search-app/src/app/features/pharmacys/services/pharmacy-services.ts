@@ -10,7 +10,7 @@ import { Drug } from '../domain/drug';
 import { PharmacyDrugRepository } from './drug-repository';
 import { Continent, Country } from '../domain/continent';
 import { ContinentRepository } from './continent-repository';
-import { forkJoin, Observable } from 'rxjs';
+import { catchError, forkJoin, from, Observable, of } from 'rxjs';
  
 @Injectable({ providedIn: 'root' }) 
 export class PharmacyServices {
@@ -41,11 +41,36 @@ export class PharmacyServices {
 
     private loadPharmacies() :void {
         forkJoin([
-            this.pharmacyRepository.loadAll(),
-            this.docutrackRepository.loadAll(),
-            this.ltcRepository.loadAll(),
-            this.drugRepository.loadAll(),
-            this.continentRepository.loadAll()
+            from(this.pharmacyRepository.loadAll()).pipe(
+                catchError((error) => {
+                    console.error('Failed to load pharmacies', error);
+                    return of<readonly Pharmacy[]>([]);
+                })
+            ),
+            from(this.docutrackRepository.loadAll()).pipe(
+                catchError((error) => {
+                    console.error('Failed to load Docutrack instances', error);
+                    return of<readonly DocutrackInstance[]>([]);
+                })
+            ),
+            from(this.ltcRepository.loadAll()).pipe(
+                catchError((error) => {
+                    console.error('Failed to load LTC instances', error);
+                    return of<readonly LtcInstance[]>([]);
+                })
+            ),
+            from(this.drugRepository.loadAll()).pipe(
+                catchError((error) => {
+                    console.error('Failed to load drugs', error);
+                    return of<readonly Drug[]>([]);
+                })
+            ),
+            from(this.continentRepository.loadAll()).pipe(
+                catchError((error) => {
+                    console.error('Failed to load continents', error);
+                    return of<readonly Continent[]>([]);
+                })
+            )
         ]).subscribe({
             next: ([pharmacies, docutrackInstances, ltcs, drugs, continents]) => {
                 this.pharmacys.set(pharmacies);
@@ -54,7 +79,6 @@ export class PharmacyServices {
                 this.drugList.set(drugs);
                 this.continentList.set(continents);
             },
-            error: (error) => console.error(error),
             complete: () => console.log('All repositories loaded successfully')
         });
     }
