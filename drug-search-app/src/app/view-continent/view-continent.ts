@@ -56,14 +56,23 @@ readonly searchText = toSignal(
 
  readonly filteredContinents$ =
   this.searchControlRxJs.valueChanges.pipe(
+    // tap is a side-effect operator that allows us to perform actions without affecting the stream itself
     tap(() => this.isSearching.set(true)),
+    // startWith emits an initial value to trigger the search immediately
     startWith(''),
     debounceTime(300),
     tap(value => console.log('Search value:', value)),
-    map(value => value.trim()),
+    // map transforms the emitted value to its trimmed version
+    map(value => value.trim().toLowerCase()),
+    // distinctUntilChanged ensures that only unique consecutive search terms trigger a new search
     distinctUntilChanged(),
     switchMap(value => {
+      // switchMap is used to switch to a new observable whenever the search term changes
+      // calls an api to search for continents based on the search term
       return this.pharmacyServices.searchContinents(value).pipe(
+        // tap is used here to log the search results for debugging purposes
+        tap(results => console.log('Search results:', results)),
+        // catchError handles any errors that occur during the search and returns an empty array instead
         catchError(() => of([])),
         tap(() => this.isSearching.set(false))
       );
