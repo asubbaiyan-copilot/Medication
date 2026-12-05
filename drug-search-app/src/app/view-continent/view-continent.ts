@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { debounceTime, distinct, distinctUntilChanged, filter, switchMap } from 'rxjs';  
+import { debounceTime, delay, distinct, distinctUntilChanged, filter, switchMap, tap, catchError, of, throwError, exhaustMap, concatMap } from 'rxjs';  
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { startWith, map } from 'rxjs';
@@ -11,9 +11,10 @@ import { FormControl , ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PharmacyServices } from '../features/pharmacys/services/pharmacy-services';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [CommonModule, MatCardModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, MatFormFieldModule, MatInputModule, ReactiveFormsModule],
+  imports: [CommonModule, MatCardModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatButtonModule],
   selector: 'app-view-continent',
   styleUrls: ['./view-continent.css'],
   templateUrl: './view-continent.html',
@@ -51,14 +52,21 @@ readonly searchText = toSignal(
      continent.name.toLowerCase().startsWith(searchTerm)
    );
  });  
+ isSearching = signal(false);
 
  readonly filteredContinents$ =
   this.searchControlRxJs.valueChanges.pipe(
+    tap(() => this.isSearching.set(true)),
+    startWith(''),
     debounceTime(300),
+    tap(value => console.log('Search value:', value)),
     map(value => value.trim()),
     distinctUntilChanged(),
-    switchMap(value =>
-      this.pharmacyServices.searchContinents(value)
-      )
-    );
+    switchMap(value => {
+      return this.pharmacyServices.searchContinents(value).pipe(
+        catchError(() => of([])),
+        tap(() => this.isSearching.set(false))
+      );
+    })
+  );
 }

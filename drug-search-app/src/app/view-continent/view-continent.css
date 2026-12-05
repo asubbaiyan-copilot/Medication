@@ -27,3 +27,7 @@
 .continent-link--active {
   text-decoration: underline;
 }
+.save-button:disabled {
+  background-color: grey;
+  color: white;
+}

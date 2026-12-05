@@ -1,4 +1,12 @@
 <section class="continents">
+    <button
+      mat-button
+      [disabled]="isSearching()"
+      routerLink="/"
+      color="primary"
+      aria-label="Go back to home page">
+      Go to Home
+    </button>
   <header class="continents__header">
     <h1>Continents</h1>
     <p>{{ continents.length }} continents</p>
@@ -23,8 +31,10 @@
     <input
       matInput
       type="search"
+      class="save-button"
       placeholder="Enter continent name"
       [formControl]="searchControl"
+      [attr.disabled]="isSearching() ? '' : null"
       (input)="activeSearch.set('signal')">
   </mat-form-field>
 
