@@ -1,12 +1,13 @@
 import {
   Component,
+  computed,
   inject,
   signal,
   ViewChild
 } from '@angular/core';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
+import { CommonModule , DecimalPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -55,6 +56,7 @@ import {
 import type {
   Drug
 } from '../features/pharmacys/domain/drug';
+import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 
 
 interface PrescriptionRow extends Prescription {
@@ -76,7 +78,9 @@ interface PrescriptionRow extends Prescription {
     MatProgressSpinnerModule,
     MatTableModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    DecimalPipe,
+    MatTooltipModule
   ],
 
   styleUrls: ['./template-form.css'],
@@ -113,7 +117,22 @@ export class TemplateForm {
 
   patientId = '';
 
+  maxQuantity = computed(() => Math.max(...this.prescriptions().map(p => p.quantity || 0)));
+  minQuantity = computed(() => Math.min(...this.prescriptions().map(p => p.quantity || 0)));
 
+  getDrugTooltip(prescription: PrescriptionRow): string {
+    if (!prescription) {
+      return '';
+    }
+    if(prescription.quantity == this.maxQuantity())
+      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Max`;
+
+    if(prescription.quantity == this.minQuantity())
+      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Min`;
+
+    return ``;
+  }
+  
   @ViewChild(MatPaginator)
   set paginator(paginator: MatPaginator | undefined) {
     this.tableData.paginator = paginator ?? null;
@@ -279,7 +298,7 @@ export class TemplateForm {
         }));
 
     });
-  }
+  } // constructor ends
 
 
   search(): void {
@@ -311,16 +330,13 @@ export class TemplateForm {
     this.error.set('');
 
     this.searches.next(patientId);
-  }
+  } // search()
 
 
-  applyFilter(event: Event): void {
-
-    const filterValue =
-      (event.target as HTMLInputElement).value;
+  applyFilter(value: string): void {
 
     this.tableData.filter =
-      filterValue.trim().toLowerCase();
+      value.trim().toLowerCase();
 
     this.tableData.paginator?.firstPage();
   }

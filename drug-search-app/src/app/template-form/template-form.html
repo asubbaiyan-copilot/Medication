@@ -59,14 +59,14 @@
         <mat-card-header>
           <div mat-card-avatar class="avatar"><mat-icon>medication</mat-icon></div>
           <mat-card-title>Prescriptions</mat-card-title>
-          <mat-card-subtitle>Showing up to 10 prescriptions</mat-card-subtitle>
+          <mat-card-subtitle>Showing up to 10 prescriptions - total {{ prescriptions().length }}</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           @if (prescriptions().length) {
             <mat-form-field appearance="outline" class="table-filter">
               <mat-label>Filter prescriptions</mat-label>
               <mat-icon matPrefix aria-hidden="true">filter_alt</mat-icon>
-              <input matInput (input)="applyFilter($event)" placeholder="Search all columns">
+              <input #filterInput matInput (input)="applyFilter(filterInput.value)" placeholder="Search all columns">
             </mat-form-field>
             <div class="table-container">
               <table mat-table [dataSource]="tableData" matSort aria-label="Patient prescriptions">
@@ -76,11 +76,12 @@
                 </ng-container>
                 <ng-container matColumnDef="drugName">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Drug name</th>
-                  <td mat-cell *matCellDef="let prescription">{{ prescription.drugName }}</td>
+                  <td mat-cell *matCellDef="let prescription" [matTooltip]="getDrugTooltip(prescription)">
+                          {{ prescription.drugName }}</td>
                 </ng-container>
                 <ng-container matColumnDef="quantity">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Quantity</th>
-                  <td mat-cell *matCellDef="let prescription">{{ prescription.quantity }}</td>
+                  <td mat-cell *matCellDef="let prescription">{{ (prescription.quantity || 0) | number:'1.2-2' }}</td>
                 </ng-container>
                 <ng-container matColumnDef="refills">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Refills</th>
