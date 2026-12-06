@@ -1,5 +1,5 @@
-import { InjectionToken, Service, inject } from '@angular/core';
-import { Observable } from 'rxjs/internal/Observable';
+import { InjectionToken, Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
 import { PrescriptionRepository } from './features/pharmacys/services/continent-repository';
 
 
@@ -22,7 +22,8 @@ export interface IPrescriptionService {
   getPatientById(patientId: string): Observable<Patient>;
 
   getPrescriptionsByPatient(
-    patientId: string
+    patientId: string,
+    limit: number
   ): Observable<Prescription[]>;
 
 }
@@ -31,7 +32,7 @@ export const RX_SERVICE =
     new InjectionToken<IPrescriptionService>(
         'RX_SERVICE'
     );
-@Service()
+@Injectable()
 export class PrescriptionService implements IPrescriptionService {
 
     private readonly prescriptionRepository = inject(PrescriptionRepository);
@@ -41,8 +42,8 @@ export class PrescriptionService implements IPrescriptionService {
     return this.prescriptionRepository.loadByPatient(patientId);
   }
 
-  getPrescriptionsByPatient(patientId: string): Observable<Prescription[]> {
-    return this.prescriptionRepository.loadById(patientId, 10);
+  getPrescriptionsByPatient(patientId: string, limit: number = 10): Observable<Prescription[]> {
+    return this.prescriptionRepository.loadById(patientId, limit);
   }
 
 
