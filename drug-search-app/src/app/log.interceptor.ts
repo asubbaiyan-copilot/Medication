@@ -15,8 +15,6 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
      
      const token = authJwtService.getToken();
   
-  console.log('INTERCEPTOR URL:', req.url);
-  console.log('INTERCEPTOR TOKEN:', token);
 
   const requiresBearerToken = config.protectedApiEndpoints.some(endpoint =>
     req.url.startsWith(`${config.apiBaseUrl}/${endpoint}`)
@@ -24,11 +22,11 @@ export const logInterceptor: HttpInterceptorFn = (req,next ) => {
   console.log('Requires Bearer Token:', requiresBearerToken);
 
   if (!token || !requiresBearerToken) {
-    console.log('No token or bearer authentication not required, passing through');
+      console.log('INTERCEPTOR URL:', req.url);
+      console.log('INTERCEPTOR TOKEN:', token);
+      console.log('No token or bearer authentication not required, passing through');
     return next(req);
   }
-
-  console.log('Adding Authorization header with token');
   
   const authRequest = req.clone({
     setHeaders: {
