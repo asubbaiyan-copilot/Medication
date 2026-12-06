@@ -11,17 +11,18 @@
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>Patient ID</mat-label>
           <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-          <input matInput name="patientId" [(ngModel)]="patientId" placeholder="Enter patient ID" required>
+          <input matInput name="patientId" [(ngModel)]="patientId" 
+          placeholder="Enter patient ID" required>
         </mat-form-field>
-        <button mat-flat-button type="submit">
-          <mat-icon>person_search</mat-icon> Find patient
+        <button mat-flat-button type="submit" [disabled]="!patientId.trim()">
+          <mat-icon>person_search</mat-icon> Find patient`
         </button>
       </form>
       <p class="search-hint">Enter the patient's ID to view their details and prescriptions.</p>
     </mat-card-content>
   </mat-card>
 
-  @if (loading()) {
+  @if (isLoading()) {
     <div class="status" role="status">
       <mat-spinner diameter="28"></mat-spinner>
       <span>Looking up patient information...</span>
