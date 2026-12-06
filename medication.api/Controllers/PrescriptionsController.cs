@@ -10,10 +10,31 @@ public sealed class PrescriptionsController : ControllerBase
     public PrescriptionsController(IJsonDatabaseService databaseService) => _databaseService = databaseService;
 
     [HttpGet]
-    public async Task<ActionResult<List<PrescriptionDto>>> GetAll(CancellationToken cancellationToken)
+    [ProducesResponseType<List<PrescriptionDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAll(
+        [FromQuery] string patientId,
+        [FromQuery] int limit = 10,
+        CancellationToken cancellationToken = default)
     {
+        if (limit < 0)
+        {
+            return BadRequest(new { message = "Limit must be zero or greater." });
+        }
+
         var database = await _databaseService.GetDatabaseAsync(cancellationToken);
-        return Ok(database.Prescriptions);
+        var prescriptions = database.Prescriptions
+            .Where(prescription => string.Equals(
+                prescription.PatientId,
+                patientId,
+                StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var result = limit > 0
+            ? prescriptions.Take(limit).ToList()
+            : prescriptions;
+
+        return Ok(result);
     }
 
     [HttpGet("{id}")]
