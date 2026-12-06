@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { firstValueFrom, map, Observable, of, catchError } from 'rxjs';
+import { map, Observable, of, catchError } from 'rxjs';
 import { APP_CONFIG } from '../../../../app-config.token';
 import { Continent, Country } from '../../domain/continent';
 import { ContinentRepository } from '../../services/continent-repository';

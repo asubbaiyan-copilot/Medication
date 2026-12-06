@@ -1,4 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, Type } from '@angular/core';
+import { RX_SERVICE, PrescriptionService } from './prescription';
+import { PrescriptionRepository } from './features/pharmacys/services/continent-repository';
+import { HttpPrescriptionRepository } from './http-prescription.repository';
 import { PHARMACY_SERVICE } from './features/pharmacys/services/pharmacy-services';
 import { HybridPharmacyServices } from './features/pharmacys/services/hybrid-pharmacy-services';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
@@ -32,12 +35,14 @@ export const appConfig: ApplicationConfig = {
     { provide: LtcRepository, useClass: HttpLtcRepository },
     { provide: PharmacyDrugRepository, useClass: HttpPharmacyDrugRepository },
     { provide: ContinentRepository, useClass: HttpContinentRepository },
+    { provide: PrescriptionRepository, useClass: HttpPrescriptionRepository },
       provideRouter(routes,
         withComponentInputBinding(),
         withRouterConfig({
           paramsInheritanceStrategy: 'always'
         })
       ),
-      { provide: PHARMACY_SERVICE, useClass: HybridPharmacyServices }
+      { provide: PHARMACY_SERVICE, useClass: HybridPharmacyServices },
+      { provide: RX_SERVICE, useClass: PrescriptionService },
   ]
 };
