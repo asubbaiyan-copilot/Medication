@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, Type } from '@an
 import { RX_SERVICE, PrescriptionService } from './prescription';
 import { PrescriptionRepository } from './features/pharmacys/services/continent-repository';
 import { HttpPrescriptionRepository } from './http-prescription.repository';
-import { PHARMACY_SERVICE } from './features/pharmacys/services/pharmacy-services';
+import { PHARMACY_SERVICE, PharmacyServices } from './features/pharmacys/services/pharmacy-services';
 import { HybridPharmacyServices } from './features/pharmacys/services/hybrid-pharmacy-services';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
@@ -42,7 +42,7 @@ export const appConfig: ApplicationConfig = {
           paramsInheritanceStrategy: 'always'
         })
       ),
-      { provide: PHARMACY_SERVICE, useClass: HybridPharmacyServices },
+      { provide: PHARMACY_SERVICE, useClass: PharmacyServices },
       { provide: RX_SERVICE, useClass: PrescriptionService },
   ]
 };

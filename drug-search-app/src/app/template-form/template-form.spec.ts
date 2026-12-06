@@ -4,6 +4,7 @@ import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { Patient, Prescription, RX_SERVICE } from '../prescription';
 import { TemplateForm } from './template-form';
+import { PHARMACY_SERVICE } from '../features/pharmacys/services/pharmacy-services';
 
 describe('TemplateForm', () => {
   let fixture: ComponentFixture<TemplateForm>;
@@ -14,12 +15,18 @@ describe('TemplateForm', () => {
     getPatientById: vi.fn(),
     getPrescriptionsByPatient: vi.fn(),
   };
+  const pharmacyService = {
+    getDrugsById: vi.fn(),
+  };
 
   beforeEach(async () => {
     vi.resetAllMocks();
     await TestBed.configureTestingModule({
       imports: [TemplateForm],
-      providers: [{ provide: RX_SERVICE, useValue: rxService }],
+      providers: [
+        { provide: RX_SERVICE, useValue: rxService },
+        { provide: PHARMACY_SERVICE, useValue: pharmacyService },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(TemplateForm);
     component = fixture.componentInstance;
@@ -32,6 +39,7 @@ describe('TemplateForm', () => {
     const prescriptionsResponse = new Subject<Prescription[]>();
     rxService.getPatientById.mockReturnValue(patientResponse);
     rxService.getPrescriptionsByPatient.mockReturnValue(prescriptionsResponse);
+    pharmacyService.getDrugsById.mockReturnValue(of({ id: '9', name: 'Amoxicillin' }));
 
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     input.value = ' 42 ';
@@ -54,7 +62,7 @@ describe('TemplateForm', () => {
     expect(fixture.nativeElement.textContent).toContain('45 years');
     const cells = Array.from(fixture.nativeElement.querySelectorAll('td') as NodeListOf<HTMLElement>)
       .map(cell => cell.textContent?.trim());
-    expect(cells).toEqual(['10', '9', '30', '2']);
+    expect(cells).toEqual(['10', 'Amoxicillin', '30', '2']);
   });
 
   it('shows an empty state when the patient has no prescriptions', () => {

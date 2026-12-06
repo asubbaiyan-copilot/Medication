@@ -1,5 +1,6 @@
 import { Injectable, Signal, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { PharmacyDrugRepository } from './drug-repository';
 import { Continent, Country } from '../domain/continent';
 import { DocutrackInstance } from '../domain/docutrackInstance';
 import { Drug } from '../domain/drug';
@@ -13,6 +14,7 @@ const EMPTY_SIGNAL = signal<readonly never[]>([]).asReadonly();
 @Injectable()
 export class HybridPharmacyServices implements IPharmacyServices {
   private readonly continentRepository = inject(ContinentRepository);
+  private readonly drugRepository = inject(PharmacyDrugRepository);
   private readonly continentList = signal<readonly Continent[]>([]);
 
   readonly pharmacies = EMPTY_SIGNAL as Signal<readonly Pharmacy[]>;
@@ -35,5 +37,8 @@ export class HybridPharmacyServices implements IPharmacyServices {
     return this.continentRepository.searchContinents(term).pipe(
       tap(continents => this.continentList.set(continents))
     );
+  }
+  getDrugsById(id: string): Observable<Drug> {
+    return this.drugRepository.getDrugs(id);
   }
 }

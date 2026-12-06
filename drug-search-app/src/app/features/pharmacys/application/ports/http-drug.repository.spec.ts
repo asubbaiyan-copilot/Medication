@@ -24,4 +24,21 @@ describe('HttpPharmacyDrugRepository', () => {
     await expect(response).resolves.toEqual([]);
     http.verify();
   });
+
+  it('loads a drug by id from /drugs/:id', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: APP_CONFIG, useValue: { apiBaseUrl: 'http://localhost:3000' } },
+        { provide: PharmacyDrugRepository, useClass: HttpPharmacyDrugRepository },
+      ],
+    });
+
+    TestBed.inject(PharmacyDrugRepository).getDrugs('drug/1').subscribe();
+
+    TestBed.inject(HttpTestingController)
+      .expectOne('http://localhost:3000/drugs/drug%2F1')
+      .flush({});
+  });
 });

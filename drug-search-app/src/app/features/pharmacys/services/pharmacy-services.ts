@@ -22,12 +22,16 @@ export interface IPharmacyServices {
     getContinents(): Observable<readonly Continent[]>;
     getCountries(continentId: string): Observable<readonly Country[]>;
     searchContinents(term: string): Observable<readonly Continent[]>;
+    getDrugsById(id: string): Observable<Drug>;
+    
 }
-    export const PHARMACY_SERVICE =
-        new InjectionToken<IPharmacyServices>(
-            'PHARMACY_SERVICE'
-  );
- 
+
+export const PHARMACY_SERVICE =
+    new InjectionToken<IPharmacyServices>(
+        'PHARMACY_SERVICE'
+    );  
+
+
 @Injectable({ providedIn: 'root' }) 
 export class PharmacyServices implements IPharmacyServices {
     private readonly pharmacyRepository: PharmacyRepository = inject(PharmacyRepository);
@@ -108,5 +112,9 @@ export class PharmacyServices implements IPharmacyServices {
     }
     searchContinents(term: string): Observable<readonly Continent[]> {
         return this.continentRepository.searchContinents(term);
+    }
+
+    getDrugsById(id: string): Observable<Drug> {
+        return this.drugRepository.getDrugs(id);
     }
 }
