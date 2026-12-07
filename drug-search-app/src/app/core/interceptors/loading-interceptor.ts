@@ -10,7 +10,7 @@ export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   console.log('Starting loading');
   
   return next(req).pipe(
-    delay(2000),
+    delay(300),
     
     finalize(() => {
       console.log('Finishing loading');

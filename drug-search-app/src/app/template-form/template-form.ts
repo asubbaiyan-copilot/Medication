@@ -59,11 +59,10 @@ import type {
   Drug
 } from '../features/pharmacys/domain/drug';
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
-import { observableToBeFn } from 'rxjs/internal/testing/TestScheduler';
-
 
 interface PrescriptionRow extends Prescription {
   drugName: string;
+  doctorName: string;
 }
 
 
@@ -101,7 +100,7 @@ export class TemplateForm {
     'quantity',
     'refills',
     'fillDate',
-    'Doctor'
+    'doctorName'
   ];
 
   readonly patient = signal<Patient | null>(null);
@@ -120,16 +119,9 @@ export class TemplateForm {
   private readonly searches =
     new Subject<string | null>();
 
-  doctors = signal<Doctor[]>([]);
+  // Create a cache for doctor names to avoid repeated API calls
+    doctorNames = new Map<number, string>();
 
-  doctorMap = computed(() => {
-  return new Map(
-    this.doctors().map(doctor => [
-      doctor.id,
-      `${doctor.firstName} ${doctor.lastName}`
-    ])
-  );
-});
   patientId = '';
 
   maxQuantity = computed(() => Math.max(...this.prescriptions().map(p => p.quantity || 0)));
@@ -148,23 +140,7 @@ export class TemplateForm {
     return ``;
   }
  
-  getDoctorNamex(prescription: PrescriptionRow): Observable<string> {
-    if (!prescription) {
-      return of('Not Available');
-    }
 
-    return this.rxService.getDoctorById(prescription.doctorId).pipe(
-      tap(doctor => console.log(doctor)),
-      map(doctor => {
-        if (doctor) {
-          return `${doctor.firstName} ${doctor.lastName}`;
-        }
-        return 'Not Available';
-      }),
-      catchError(() => of('Not Available'))
-    );
-  }
-  
   @ViewChild(MatPaginator)
   set paginator(paginator: MatPaginator | undefined) {
     this.tableData.paginator = paginator ?? null;
@@ -209,12 +185,42 @@ export class TemplateForm {
          console.log('Loaded patient and prescriptions:', patient, prescriptions);
       }),
 
+      // Doctor Name 
+      switchMap(({ patient, prescriptions }) => {
+        const doctorIds = [
+          ...new Set(
+            prescriptions.map(
+              prescription => prescription.doctorId
+            )
+          )
+        ];
+
+        return forkJoin(
+          doctorIds.map(doctorId =>
+            this.getDoctorById(doctorId).pipe(
+              catchError(error => {
+                console.error(
+                  `Unable to load doctor ${doctorId}`,
+                  error
+                );
+                return of(null);
+              })
+            )
+          )
+        ).pipe(
+          map(doctors => ({
+            patient,
+            prescriptions,
+            doctors
+          }))
+        );
+      }),
       // -----------------------------------------
       // STEP 2
       // Prescriptions contain drugId.
       // Now load the drugs.
       // -----------------------------------------
-      switchMap(({ patient, prescriptions }) => {
+      switchMap(({ patient, prescriptions,doctors }) => {
 
         const drugIds = [
           ...new Set(
@@ -231,7 +237,8 @@ export class TemplateForm {
           return of({
             patient,
             prescriptions,
-            drugs: [] as Drug[]
+            drugs: [] as Drug[],
+            doctors
           });
         }
 
@@ -261,7 +268,8 @@ export class TemplateForm {
           map(drugs => ({
             patient,
             prescriptions,
-            drugs
+            drugs,
+            doctors
           }))
 
         );
@@ -286,8 +294,53 @@ export class TemplateForm {
         return EMPTY;
       }),
 
+      // -----------------------------------------
+      // STEP 3
+      // Map drugs and doctors to names for display.
+      // -----------------------------------------
+        map(({ patient, prescriptions, drugs, doctors }) => {
 
-      takeUntilDestroyed()
+          const drugNames = new Map<string, string>();
+
+          drugs.forEach(drug => {
+            if (drug) {
+              drugNames.set(
+                String(drug.id),
+                drug.name
+              );
+            }
+          });
+
+          const doctorNames = new Map<string, string>();
+          doctors.forEach(doctor => {
+            if (doctor) {
+              doctorNames.set(
+                String(doctor.id),
+                `${doctor.firstName} ${doctor.lastName}`
+              );
+            }
+          });
+
+          const rows: PrescriptionRow[] =
+            prescriptions.map(prescription => ({
+              ...prescription,
+
+              drugName:
+                drugNames.get(String(prescription.drugId))
+                ?? String(prescription.drugId),
+
+              doctorName:
+                doctorNames.get(String(prescription.doctorId))
+                ?? String(prescription.doctorId)
+            }));
+
+          return {
+            patient,
+            prescriptions,
+            rows
+          };
+        }),
+      takeUntilDestroyed(),
 
     )
 
@@ -296,40 +349,13 @@ export class TemplateForm {
     // Everything is loaded.
     // Update the UI.
     // -----------------------------------------
-    .subscribe(({ patient, prescriptions, drugs }) => {
+    .subscribe(({ patient, prescriptions, rows }) => {
 
       this.patient.set(patient);
 
       this.prescriptions.set(prescriptions);
 
-
-      // drugId -> drugName
-      const drugNames = new Map(
-
-        drugs
-          .filter(
-            (drug): drug is Drug =>
-              drug !== null
-          )
-          .map(drug => [
-            String(drug.id),
-            drug.name
-          ])
-
-      );
-
-
-      // Stitch prescription + drug together
-      this.tableData.data =
-        prescriptions.map(prescription => ({
-
-          ...prescription,
-
-          drugName:
-            drugNames.get(String(prescription.drugId))
-            ?? prescription.drugId
-
-        }));
+      this.tableData.data = rows;
 
     });
   } // constructor ends
@@ -405,5 +431,11 @@ export class TemplateForm {
     return this.pharmacyService
       .getDrugsById(id);
   }
+  getDoctorById(
+    id: string
+  ): Observable<Doctor> {
 
+    return this.rxService
+      .getDoctorById(id);
+  }
 }
