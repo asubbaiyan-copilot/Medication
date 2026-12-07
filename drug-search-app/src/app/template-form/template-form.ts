@@ -103,6 +103,9 @@ export class TemplateForm {
     'doctorName'
   ];
 
+  private readonly doctorCache = new Map<string, Doctor>();
+  private readonly drugCache = new Map<string, Drug>();
+
   readonly patient = signal<Patient | null>(null);
 
   readonly prescriptions = signal<Prescription[]>([]);
@@ -181,9 +184,7 @@ export class TemplateForm {
             )
         });
       }),
-      tap(({ patient, prescriptions }) => {
-         console.log('Loaded patient and prescriptions:', patient, prescriptions);
-      }),
+
 
       // Doctor Name 
       switchMap(({ patient, prescriptions }) => {
@@ -300,6 +301,7 @@ export class TemplateForm {
       // -----------------------------------------
         map(({ patient, prescriptions, drugs, doctors }) => {
 
+          // Map drug IDs and doctor IDs to their respective names for display.
           const drugNames = new Map<string, string>();
 
           drugs.forEach(drug => {
@@ -311,6 +313,7 @@ export class TemplateForm {
             }
           });
 
+          // Map doctor IDs to their respective names for display.
           const doctorNames = new Map<string, string>();
           doctors.forEach(doctor => {
             if (doctor) {
@@ -320,7 +323,7 @@ export class TemplateForm {
               );
             }
           });
-
+          // Stitch together prescription rows with drug and doctor names.
           const rows: PrescriptionRow[] =
             prescriptions.map(prescription => ({
               ...prescription,
@@ -427,15 +430,28 @@ export class TemplateForm {
   getDrugsById(
     id: string
   ): Observable<Drug> {
-
+    const cachedDrug = this.drugCache.get(String(id));
+    if (cachedDrug) {
+      return of(cachedDrug);
+    }
     return this.pharmacyService
-      .getDrugsById(id);
+      .getDrugsById(id)
+      .pipe(
+        tap(drug => this.drugCache.set(String(id), drug))
+      );
   }
   getDoctorById(
     id: string
   ): Observable<Doctor> {
 
+    const cachedDoctor = this.doctorCache.get(String(id));
+    if (cachedDoctor) {
+      return of(cachedDoctor);
+    }
     return this.rxService
-      .getDoctorById(id);
+      .getDoctorById(id)
+      .pipe(
+        tap(doctor => this.doctorCache.set(String(id), doctor))
+      );
   }
 }
