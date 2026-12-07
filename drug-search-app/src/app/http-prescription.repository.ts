@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { APP_CONFIG } from './app-config.token';
 import { PrescriptionRepository } from './features/pharmacys/services/continent-repository';
-import { Prescription, Patient } from './prescription';
+import { Prescription, Patient, Doctor } from './prescription';
 
 
 @Injectable({ providedIn: 'root' })
@@ -22,5 +22,9 @@ export class HttpPrescriptionRepository extends PrescriptionRepository {
     }
     loadByPatient(patientId: string): Observable<Patient> {
         return this.http.get<Patient>(`${this.apiPatientUrl}/${encodeURIComponent(patientId)}`);
+    }
+
+    loadDoctor(doctorId: string): Observable<Doctor> {
+        return this.http.get<Doctor>(`${this.config.apiBaseUrl}/doctors/${encodeURIComponent(doctorId)}`);
     }
 }

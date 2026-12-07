@@ -16,7 +16,18 @@ export interface Prescription {
   drugId: string;
   quantity: number;
   refills: number;
+  fillDate: string;
+  doctorId: string;
 }
+export interface Doctor {
+  id: string;
+  firstName: string;
+  lastName: string;
+  specialty: string;
+  phone: string;
+  email: string;
+}
+
 export interface IPrescriptionService {
 
   getPatientById(patientId: string): Observable<Patient>;
@@ -26,6 +37,7 @@ export interface IPrescriptionService {
     limit: number
   ): Observable<Prescription[]>;
 
+  getDoctorById(doctorId: string): Observable<Doctor>;
 }
 
 export const RX_SERVICE =
@@ -46,6 +58,8 @@ export class PrescriptionService implements IPrescriptionService {
     return this.prescriptionRepository.loadById(patientId, limit);
   }
 
-
+  getDoctorById(doctorId: string): Observable<Doctor> {
+    return this.prescriptionRepository.loadDoctor(doctorId);
+  }
 
 }

@@ -19,7 +19,8 @@ import {
   Observable,
   of,
   Subject,
-  switchMap
+  switchMap,
+  tap
 } from 'rxjs';
 
 import { MatButtonModule } from '@angular/material/button';
@@ -57,6 +58,7 @@ import type {
   Drug
 } from '../features/pharmacys/domain/drug';
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
+import { observableToBeFn } from 'rxjs/internal/testing/TestScheduler';
 
 
 interface PrescriptionRow extends Prescription {
@@ -96,7 +98,9 @@ export class TemplateForm {
     'id',
     'drugName',
     'quantity',
-    'refills'
+    'refills',
+    'fillDate',
+    'Doctor'
   ];
 
   readonly patient = signal<Patient | null>(null);
@@ -125,12 +129,29 @@ export class TemplateForm {
       return '';
     }
     if(prescription.quantity == this.maxQuantity())
-      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Max`;
+      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Max ${prescription.fillDate}`;
 
     if(prescription.quantity == this.minQuantity())
-      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Min`;
+      return `${prescription.drugName} (Quantity: ${prescription.quantity || 0}) - Min ${prescription.fillDate}`;
 
     return ``;
+  }
+  
+  getDoctorName(prescription: PrescriptionRow): Observable<string> {
+    if (!prescription) {
+      return of('Not Available');
+    }
+
+    return this.rxService.getDoctorById(prescription.doctorId).pipe(
+      tap(doctor => console.log(doctor)),
+      map(doctor => {
+        if (doctor) {
+          return `${doctor.firstName} ${doctor.lastName}`;
+        }
+        return 'Not Available';
+      }),
+      catchError(() => of('Not Available'))
+    );
   }
   
   @ViewChild(MatPaginator)
@@ -173,7 +194,9 @@ export class TemplateForm {
             )
         });
       }),
-
+      tap(({ patient, prescriptions }) => {
+         console.log('Loaded patient and prescriptions:', patient, prescriptions);
+      }),
 
       // -----------------------------------------
       // STEP 2

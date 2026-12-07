@@ -4,6 +4,8 @@ public sealed class PrescriptionDto
     public string Id { get; set; } = string.Empty;
     public string PatientId { get; set; } = string.Empty;
     public string DrugId { get; set; } = string.Empty;
-    public int Quantity { get; set; }
+    public decimal Quantity { get; set; }
     public int Refills { get; set; }
+    public string DoctorId { get; set; } = string.Empty;
+    public string FillDate { get; set; } = string.Empty;
 }

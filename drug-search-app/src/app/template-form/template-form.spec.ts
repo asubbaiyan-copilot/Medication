@@ -10,7 +10,15 @@ describe('TemplateForm', () => {
   let fixture: ComponentFixture<TemplateForm>;
   let component: TemplateForm;
   const patient: Patient = { id: '42', firstName: 'Alex', lastName: 'Smith', age: 45 };
-  const prescription: Prescription = { id: '10', patientId: '42', drugId: '9', quantity: 30, refills: 2 };
+  const prescription: Prescription = {
+    id: '10',
+    patientId: '42',
+    drugId: '9',
+    quantity: 30,
+    refills: 2,
+    fillDate: '2025-06-15',
+    doctorId: '1',
+  };
   const rxService = {
     getPatientById: vi.fn(),
     getPrescriptionsByPatient: vi.fn(),

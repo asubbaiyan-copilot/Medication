@@ -1,5 +1,5 @@
 
-import { Patient, Prescription } from "../../../prescription";
+import { Doctor, Patient, Prescription } from "../../../prescription";
 import { Continent, Country } from "../domain/continent";
 import { Observable } from "rxjs";
 export abstract class ContinentRepository {
@@ -11,6 +11,7 @@ export abstract class ContinentRepository {
 export abstract class PrescriptionRepository {
   abstract loadById(patientId: string, limit: number): Observable<Prescription[]>;
   abstract loadByPatient(patientId: string): Observable<Patient>;
+  abstract loadDoctor(doctorId: string): Observable<Doctor>;
 }
 
   

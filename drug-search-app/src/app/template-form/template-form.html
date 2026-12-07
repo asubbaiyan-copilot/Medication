@@ -87,6 +87,14 @@
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Refills</th>
                   <td mat-cell *matCellDef="let prescription">{{ prescription.refills }}</td>
                 </ng-container>
+                <ng-container matColumnDef="fillDate">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Fill Date</th>
+                  <td mat-cell *matCellDef="let prescription">{{ prescription.fillDate | date:'shortDate' }}</td>
+                </ng-container>
+                <ng-container matColumnDef="Doctor">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Doctor</th>
+                  <td mat-cell *matCellDef="let prescription">{{ getDoctorName(prescription) | async }}</td>
+                </ng-container>
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                 <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
                 <tr class="mat-row" *matNoDataRow>
