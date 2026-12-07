@@ -43,6 +43,7 @@ import {
 } from '@angular/material/sort';
 
 import {
+  Doctor,
   Patient,
   Prescription,
   RX_SERVICE
@@ -119,6 +120,16 @@ export class TemplateForm {
   private readonly searches =
     new Subject<string | null>();
 
+  doctors = signal<Doctor[]>([]);
+
+  doctorMap = computed(() => {
+  return new Map(
+    this.doctors().map(doctor => [
+      doctor.id,
+      `${doctor.firstName} ${doctor.lastName}`
+    ])
+  );
+});
   patientId = '';
 
   maxQuantity = computed(() => Math.max(...this.prescriptions().map(p => p.quantity || 0)));
@@ -136,8 +147,8 @@ export class TemplateForm {
 
     return ``;
   }
-  
-  getDoctorName(prescription: PrescriptionRow): Observable<string> {
+ 
+  getDoctorNamex(prescription: PrescriptionRow): Observable<string> {
     if (!prescription) {
       return of('Not Available');
     }

@@ -1,4 +1,5 @@
 @Medication.Api_HostAddress = http://localhost:5088
+@token = replace-with-jwt
 
 GET {{Medication.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
@@ -6,6 +7,24 @@ Accept: application/json
 ###
 
 GET {{Medication.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{Medication.Api_HostAddress}}/api/doctors
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET {{Medication.Api_HostAddress}}/api/doctors/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET {{Medication.Api_HostAddress}}/api/doctors/missing
+Authorization: Bearer {{token}}
 Accept: application/json
 
 ###
