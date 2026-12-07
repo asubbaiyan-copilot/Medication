@@ -168,22 +168,37 @@ export class TemplateForm {
       // -----------------------------------------
       switchMap(patientId => {
 
-        if (patientId === null) {
-          return EMPTY;
-        }
+          if (patientId === null) {
+            return EMPTY;
+          }
 
-        return forkJoin({
+          return forkJoin({
+            patient: this.getPatient(patientId),
 
-          patient:
-            this.getPatient(patientId),
+            prescriptions:
+              this.getPrescriptions(
+                patientId,
+                this.limit()
+              )
+          }).pipe(
 
-          prescriptions:
-            this.getPrescriptions(
-              patientId,
-              this.limit()
-            )
-        });
-      }),
+            catchError(error => {
+
+              console.error(
+                'Patient lookup failed',
+                error
+              );
+
+              this.error.set(
+                'Unable to load the patient or prescriptions. ' +
+                'Check the patient ID and try again.'
+              );
+
+              return EMPTY;
+            })
+
+          );
+        }),
 
 
       // Doctor Name 
