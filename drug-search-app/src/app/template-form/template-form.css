@@ -42,6 +42,17 @@ h1 { margin: 12px 0 8px; color: #172a46; font-size: clamp(2rem, 5vw, 2.75rem); l
 .summary-name span { overflow: hidden; color: #263f63; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .summary-name small { margin-top: 2px; color: #718196; font-size: 0.72rem; }
 .summary-value { flex: 0 0 auto; padding: 5px 9px; color: #355a92; background: #e7effc; border-radius: 999px; font-size: 0.8rem; }
+.doctor-stats { display: grid; gap: 10px; }
+.doctor-stat-card { overflow: hidden; background: #fff; border: 1px solid #dfe8f3; border-radius: 12px; }
+.doctor-stat-header { display: flex; align-items: center; gap: 10px; padding: 12px; color: #263f63; background: #eef4fc; }
+.doctor-stat-avatar { display: grid; place-items: center; width: 32px; height: 32px; color: #355a92; background: #dbe8f8; border-radius: 50%; }
+.doctor-stat-avatar mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.doctor-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.doctor-metric { min-width: 0; padding: 11px 8px; text-align: center; border-right: 1px solid #e8eef6; }
+.doctor-metric:last-child { border-right: 0; }
+.doctor-metric span, .doctor-metric strong { display: block; }
+.doctor-metric span { margin-bottom: 4px; color: #718196; font-size: 0.68rem; line-height: 1.2; }
+.doctor-metric strong { color: #355a92; font-size: 1rem; }
 .table-container { overflow-x: auto; margin-top: 16px; }
 .table-filter { width: 100%; margin-top: 16px; }
 .table-filter + .table-container { margin-top: 0; }
@@ -56,4 +67,11 @@ table { width: 100%; }
   .results { grid-template-columns: 1fr; }
   .prescription-summary { grid-template-columns: 1fr; }
   .summary-total { grid-column: auto; }
+}
+
+@media (max-width: 420px) {
+  .doctor-metrics { grid-template-columns: 1fr; }
+  .doctor-metric { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; text-align: left; border-right: 0; border-bottom: 1px solid #e8eef6; }
+  .doctor-metric:last-child { border-bottom: 0; }
+  .doctor-metric span { margin-bottom: 0; font-size: 0.75rem; }
 }

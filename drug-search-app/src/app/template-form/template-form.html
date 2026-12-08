@@ -76,18 +76,30 @@
 
               <div class="summary-panel">
                 <h3><mat-icon aria-hidden="true">medical_services</mat-icon> By doctor</h3>
-                <div class="summary-list">
-                  @for (item of totalByDoctor() | keyvalue; track item.key) {
-                    <div class="summary-row">
-                      <div class="summary-name">
-                        <span>{{ item.key }}</span>
-                        <small>
-                          {{ totalByDoctorCount()[item.key] }}
-                          prescription{{ totalByDoctorCount()[item.key] === 1 ? '' : 's' }}
-                        </small>
+                <div class="doctor-stats">
+                  @for (doctor of doctorStats(); track doctor.doctorName) {
+                    <article class="doctor-stat-card">
+                      <div class="doctor-stat-header">
+                        <span class="doctor-stat-avatar" aria-hidden="true">
+                          <mat-icon>person</mat-icon>
+                        </span>
+                        <strong>{{ doctor.doctorName }}</strong>
                       </div>
-                      <strong class="summary-value">{{ item.value | number:'1.0-2' }}</strong>
-                    </div>
+                      <div class="doctor-metrics">
+                        <div class="doctor-metric">
+                          <span>Prescriptions</span>
+                          <strong>{{ doctor.prescriptionCount | number:'1.0-0' }}</strong>
+                        </div>
+                        <div class="doctor-metric">
+                          <span>Total quantity</span>
+                          <strong>{{ doctor.totalQuantity | number:'1.0-0' }}</strong>
+                        </div>
+                        <div class="doctor-metric">
+                          <span>Distinct drugs</span>
+                          <strong>{{ doctor.distinctDrugCount | number:'1.0-0' }}</strong>
+                        </div>
+                      </div>
+                    </article>
                   }
                 </div>
               </div>

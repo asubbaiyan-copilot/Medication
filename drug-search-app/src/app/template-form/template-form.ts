@@ -10,17 +10,22 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule , DecimalPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import {
+ import {
   catchError,
   debounceTime,
   EMPTY,
   forkJoin,
+  from,
+  groupBy,
   map,
+  mergeMap,
   Observable,
   of,
+  pipe,
   Subject,
   switchMap,
-  tap
+  tap,
+  toArray
 } from 'rxjs';
 
 import { MatButtonModule } from '@angular/material/button';
@@ -64,7 +69,12 @@ interface PrescriptionRow extends Prescription {
   drugName: string;
   doctorName: string;
 }
-
+interface DoctorStat {
+  doctorName: string;
+  prescriptionCount: number;
+  totalQuantity: number;
+  distinctDrugCount: number;
+}
 
 @Component({
   selector: 'app-template-form',
@@ -90,6 +100,7 @@ interface PrescriptionRow extends Prescription {
 })
 export class TemplateForm {
 
+  readonly doctorStats = signal<DoctorStat[]>([]);
   readonly rxService = inject(RX_SERVICE);
   readonly pharmacyService = inject(PHARMACY_SERVICE);
   readonly loadingService = inject(LoadingService);
@@ -158,8 +169,65 @@ export class TemplateForm {
        result[p.doctorName] = (result[p.doctorName] || 0) + 1;
        return result;
      }, {} as Record<string, number>);
-  });
+  }); 
 
+showDoctorStats(): void {
+
+  const rows: PrescriptionRow[] = this.prescriptionRows();
+
+  from(rows)
+    .pipe(
+
+      // Group each prescription by doctor name
+      groupBy(
+        (prescription: PrescriptionRow) =>
+          prescription.doctorName
+      ),
+
+      // Process each doctor group
+      mergeMap(group$ =>
+        group$.pipe(
+
+          // Convert this doctor's Observable back into an array
+          toArray(),
+
+          // Calculate statistics for this doctor
+          map((prescriptions: PrescriptionRow[]) => ({
+
+            doctorName: group$.key,
+
+            prescriptionCount:
+              prescriptions.length,
+
+            totalQuantity:
+              prescriptions.reduce(
+                (total, prescription) =>
+                  total + (prescription.quantity ?? 0),
+                0
+              ),
+
+            distinctDrugCount:
+              new Set(
+                prescriptions.map(
+                  prescription =>
+                    prescription.drugName
+                )
+              ).size
+
+          }))
+        )
+      ),
+
+      // Convert all doctor statistics into one array
+      toArray()
+    )
+    .subscribe(stats => {
+
+      console.log('Doctor Statistics:', stats);
+      this.doctorStats.set(stats);
+
+    });
+}
 
   getDrugTooltip(prescription: PrescriptionRow): string {
     if (!prescription) {
@@ -174,7 +242,7 @@ export class TemplateForm {
     return ``;
   }
  
-
+ 
   @ViewChild(MatPaginator)
   set paginator(paginator: MatPaginator | undefined) {
     this.tableData.paginator = paginator ?? null;
@@ -407,6 +475,7 @@ export class TemplateForm {
       this.tableData.data = rows;
 
       this.prescriptionRows.set(rows);
+      this.showDoctorStats();
 
     });
   } // constructor ends
