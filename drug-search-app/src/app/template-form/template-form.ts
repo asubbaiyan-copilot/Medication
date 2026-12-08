@@ -129,6 +129,37 @@ export class TemplateForm {
 
   maxQuantity = computed(() => Math.max(...this.prescriptions().map(p => p.quantity || 0)));
   minQuantity = computed(() => Math.min(...this.prescriptions().map(p => p.quantity || 0)));
+  totalQuantity = computed(() => this.prescriptions().reduce((sum, p) => sum + (p.quantity || 0), 0));
+
+  readonly prescriptionRows = signal<PrescriptionRow[]>([]);
+
+  totalByDoctor = computed(() => {
+     return this.prescriptionRows().reduce((result, p) => {
+       result[p.doctorName] = (result[p.doctorName] || 0) + (p.quantity || 0);
+       return result;
+     }, {} as Record<string, number>);
+  });
+
+  totalByDrug = computed(() => {
+     return this.prescriptionRows().reduce((result, p) => {
+       result[p.drugName] = (result[p.drugName] || 0) + (p.quantity || 0);
+       return result;
+     }, {} as Record<string, number>);
+  });
+
+  totalByDrugCount = computed(() => {
+     return this.prescriptionRows().reduce((result, p) => {
+       result[p.drugName] = (result[p.drugName] || 0) + 1;
+       return result;
+     }, {} as Record<string, number>);
+  });
+  totalByDoctorCount = computed(() => {
+     return this.prescriptionRows().reduce((result, p) => {
+       result[p.doctorName] = (result[p.doctorName] || 0) + 1;
+       return result;
+     }, {} as Record<string, number>);
+  });
+
 
   getDrugTooltip(prescription: PrescriptionRow): string {
     if (!prescription) {
@@ -374,6 +405,8 @@ export class TemplateForm {
       this.prescriptions.set(prescriptions);
 
       this.tableData.data = rows;
+
+      this.prescriptionRows.set(rows);
 
     });
   } // constructor ends

@@ -59,10 +59,58 @@
         <mat-card-header>
           <div mat-card-avatar class="avatar"><mat-icon>medication</mat-icon></div>
           <mat-card-title>Prescriptions</mat-card-title>
-          <mat-card-subtitle>Showing up to 10 prescriptions - total {{ prescriptions().length }}</mat-card-subtitle>
+          <mat-card-subtitle>
+            {{ prescriptions().length }} prescription{{ prescriptions().length === 1 ? '' : 's' }} found
+          </mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           @if (prescriptions().length) {
+            <section class="prescription-summary" aria-label="Prescription summary">
+              <div class="summary-total">
+                <div class="summary-icon"><mat-icon aria-hidden="true">inventory</mat-icon></div>
+                <div>
+                  <span>Total quantity</span>
+                  <strong>{{ totalQuantity() | number:'1.0-2' }}</strong>
+                </div>
+              </div>
+
+              <div class="summary-panel">
+                <h3><mat-icon aria-hidden="true">medical_services</mat-icon> By doctor</h3>
+                <div class="summary-list">
+                  @for (item of totalByDoctor() | keyvalue; track item.key) {
+                    <div class="summary-row">
+                      <div class="summary-name">
+                        <span>{{ item.key }}</span>
+                        <small>
+                          {{ totalByDoctorCount()[item.key] }}
+                          prescription{{ totalByDoctorCount()[item.key] === 1 ? '' : 's' }}
+                        </small>
+                      </div>
+                      <strong class="summary-value">{{ item.value | number:'1.0-2' }}</strong>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="summary-panel">
+                <h3><mat-icon aria-hidden="true">medication_liquid</mat-icon> By drug</h3>
+                <div class="summary-list">
+                  @for (item of totalByDrug() | keyvalue; track item.key) {
+                    <div class="summary-row">
+                      <div class="summary-name">
+                        <span>{{ item.key }}</span>
+                        <small>
+                          {{ totalByDrugCount()[item.key] }}
+                          prescription{{ totalByDrugCount()[item.key] === 1 ? '' : 's' }}
+                        </small>
+                      </div>
+                      <strong class="summary-value">{{ item.value | number:'1.0-2' }}</strong>
+                    </div>
+                  }
+                </div>
+              </div>
+            </section>
+
             <mat-form-field appearance="outline" class="table-filter">
               <mat-label>Filter prescriptions</mat-label>
               <mat-icon matPrefix aria-hidden="true">filter_alt</mat-icon>

@@ -25,6 +25,23 @@ h1 { margin: 12px 0 8px; color: #172a46; font-size: clamp(2rem, 5vw, 2.75rem); l
 .patient-details div { display: grid; gap: 5px; }
 .patient-details span { color: #68788c; font-size: 0.85rem; }
 .patient-details strong { color: #172a46; }
+.prescription-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.summary-total { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 18px; color: #fff; background: linear-gradient(135deg, #355a92, #4e78b9); border-radius: 14px; }
+.summary-icon { display: grid; place-items: center; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.16); border-radius: 12px; }
+.summary-total span, .summary-total strong { display: block; }
+.summary-total span { margin-bottom: 2px; color: #dce8fa; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; }
+.summary-total strong { font-size: 1.75rem; line-height: 1; }
+.summary-panel { min-width: 0; padding: 16px; background: #f7faff; border: 1px solid #e1eaf5; border-radius: 14px; }
+.summary-panel h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: #263f63; font-size: 0.9rem; }
+.summary-panel h3 mat-icon { width: 19px; height: 19px; color: #567bb3; font-size: 19px; }
+.summary-list { display: grid; gap: 4px; }
+.summary-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e4ebf4; }
+.summary-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.summary-name { min-width: 0; }
+.summary-name span, .summary-name small { display: block; }
+.summary-name span { overflow: hidden; color: #263f63; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.summary-name small { margin-top: 2px; color: #718196; font-size: 0.72rem; }
+.summary-value { flex: 0 0 auto; padding: 5px 9px; color: #355a92; background: #e7effc; border-radius: 999px; font-size: 0.8rem; }
 .table-container { overflow-x: auto; margin-top: 16px; }
 .table-filter { width: 100%; margin-top: 16px; }
 .table-filter + .table-container { margin-top: 0; }
@@ -37,4 +54,6 @@ table { width: 100%; }
   .lookup { padding: 32px 16px 48px; }
   .search-form { flex-direction: column; align-items: stretch; }
   .results { grid-template-columns: 1fr; }
+  .prescription-summary { grid-template-columns: 1fr; }
+  .summary-total { grid-column: auto; }
 }
