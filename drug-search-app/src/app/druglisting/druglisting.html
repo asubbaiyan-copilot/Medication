@@ -1,1 +1,48 @@
-<p>druglisting works!</p>
+<div class="drug-card">
+
+  <h3>Available Drugs</h3>
+  <p class="subtitle">Select a medication</p>
+
+  <div class="drug-list">
+    @for (drug of availableDrugs(); track drug.id) {
+
+      <button
+        type="button"
+        class="drug-button"
+        [class.selected]="selectedDrug()?.id === drug.id"
+        (click)="selectDrug(drug)">
+
+        {{ drug.name }}
+
+        @if (selectedDrug()?.id === drug.id) {
+          <span class="check">✓</span>
+        }
+
+      </button>
+
+    } @empty {
+
+      <p class="empty-message">
+        No medications available.
+      </p>
+
+    }
+  </div>
+
+  @if (selectedDrug(); as drug) {
+
+    <div class="selection">
+
+      <span class="selection-label">
+        Selected medication
+      </span>
+
+      <strong>
+        {{ drug.name }}
+      </strong>
+
+    </div>
+
+  }
+
+</div>
