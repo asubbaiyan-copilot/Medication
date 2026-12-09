@@ -2,10 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import type { Drug } from '../domain/drug';
+
 import { CustomStyle } from '../../drug-entry/presentation/directives/custom-style';
 import { InOutChildSample } from '../../pharmacys/presentation/pharmacies/in-out-child-sample/in-out-child-sample';
 import { ActivatedRoute } from '@angular/router';
+import { Drug } from '../../pharmacys/domain/drug';
 
 @Component({
   selector: 'app-drugs',
@@ -57,20 +58,23 @@ export class DrugsComponent {
   addDrug(): void {
     if (!this.isEntryValid()) return;
 
-    const newId = Math.max(...this.drugs().map(drug => drug.id), 0) + 1;
+    const newId = Math.max(...this.drugs().map(drug => Number(drug.id)), 0) + 1;
     const newDrug: Drug = {
-      id: newId,
+      id: String(newId),
       name: this.newDrugName().trim(),
-      dosage: this.newDrugDosage().trim(),
+      dose: Number(this.newDrugDosage().trim()),
+      price: 0,
+      quantity: 0,
       frequency: this.newDrugFrequency().trim(),
       shape: this.newDrugShape().trim(),
-    };
+      dosage: Number(this.newDrugDosage().trim()),
+    }
     this.drugs.set([...this.drugs(), newDrug]);
     this.clearForm();
   }
 
-  removeDrug(id: number): void {
-    this.drugs.set(this.drugs().filter(drug => drug.id !== id));
+  removeDrug(id: string): void {
+    this.drugs.set(this.drugs().filter(drug => drug.id != id));
   }
 
   clearForm(): void {

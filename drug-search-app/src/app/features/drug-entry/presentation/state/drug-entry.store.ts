@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import type { Observable } from 'rxjs';
-import type { Drug } from '../../domain/drug';
+import type { Drug } from '../../../pharmacys/domain/drug';
 import { increasePrice } from '../../domain/drug-rules';
 import { DrugRepository } from '../../application/ports/drug-repository';
 
@@ -33,7 +33,7 @@ export class DrugEntryStore {
   addDrug(): void {
     this.drugs.update(drugs => [
       ...drugs,
-      { id: '12', name: 'New Drug', dose: 100, price: 5, quantity: 0 },
+      { id: '12', name: 'New Drug', dose: 100, price: 5, quantity: 0, frequency: 'Once a day' , shape: 'Tablet', dosage: 100 },
     ]);
   }
 

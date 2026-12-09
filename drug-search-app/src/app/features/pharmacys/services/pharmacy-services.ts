@@ -23,7 +23,7 @@ export interface IPharmacyServices {
     getCountries(continentId: string): Observable<readonly Country[]>;
     searchContinents(term: string): Observable<readonly Continent[]>;
     getDrugsById(id: string): Observable<Drug>;
-    
+    getAllDrugs(): Observable<Drug[]>;
 }
 
 export const PHARMACY_SERVICE =
@@ -57,7 +57,6 @@ export class PharmacyServices implements IPharmacyServices {
         this.loadPharmacies();
         console.log('Loading pharmacies and related data');
     }
-
 
     private loadPharmacies() :void {
         forkJoin([
@@ -117,4 +116,7 @@ export class PharmacyServices implements IPharmacyServices {
     getDrugsById(id: string): Observable<Drug> {
         return this.drugRepository.getDrugs(id);
     }
+    getAllDrugs(): Observable<Drug[]> {
+        return this.drugRepository.getAllDrugs();
+    } 
 }

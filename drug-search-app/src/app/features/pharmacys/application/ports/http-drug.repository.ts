@@ -7,6 +7,9 @@ import { PharmacyDrugRepository } from '../../services/drug-repository';
 
 @Injectable({ providedIn: 'root' })
 export class HttpPharmacyDrugRepository extends PharmacyDrugRepository {
+  override getAllDrugs(): Observable<Drug[]> {
+    return this.http.get<Drug[]>(this.apiUrl);
+  }
   private readonly http = inject(HttpClient);
   private readonly config = inject(APP_CONFIG);
   private readonly apiUrl = `${this.config.apiBaseUrl}/drugs`;

@@ -13,6 +13,9 @@ const EMPTY_SIGNAL = signal<readonly never[]>([]).asReadonly();
 
 @Injectable()
 export class HybridPharmacyServices implements IPharmacyServices {
+  getAllDrugs(): Observable<Drug[]> {
+    throw new Error('Method not implemented.');
+  }
   private readonly continentRepository = inject(ContinentRepository);
   private readonly drugRepository = inject(PharmacyDrugRepository);
   private readonly continentList = signal<readonly Continent[]>([]);

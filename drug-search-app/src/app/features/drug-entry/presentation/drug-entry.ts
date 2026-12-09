@@ -28,8 +28,8 @@ export class DrugEntryComponent {
   private readonly router = inject(Router);
 
   private readonly routeId = this.route.snapshot.paramMap.get('id');
-  private readonly id = this.routeId === null ? null : String(this.routeId).trim();
-  readonly hasRouteId = this.id !== null && this.id !== '';
+  private readonly id: string | null = this.routeId === null ? null : this.routeId;
+  readonly hasRouteId = this.id !== null && ! (this.id === '');
   readonly showAllRecords = signal(!this.hasRouteId);
  
   ngOnInit(): void {
@@ -53,7 +53,7 @@ export class DrugEntryComponent {
   readonly filteredDrugs = computed(() => {
     const drugs = this.drugs();
     if (this.showAllRecords() || !this.hasRouteId) return drugs;
-    return drugs.filter(drug => drug.id === this.id);
+    return drugs.filter(drug => drug.id == this.id);
   });
 
   showAll(): void {

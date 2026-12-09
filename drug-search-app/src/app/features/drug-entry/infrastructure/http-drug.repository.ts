@@ -2,7 +2,7 @@ import { HttpClient, HttpInterceptor   } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { APP_CONFIG } from '../../../app-config.token';
-import type { Drug } from '../domain/drug';
+import type { Drug } from '../../pharmacys/domain/drug';
 import { DrugRepository } from '../application/ports/drug-repository';
 
 
