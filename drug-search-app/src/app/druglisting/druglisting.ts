@@ -1,5 +1,5 @@
-import { Component, inject, linkedSignal, signal } from '@angular/core';
-import { PHARMACY_SERVICE } from '../features/pharmacys/services/pharmacy-services';
+import { Component, inject } from '@angular/core';
+import { DrugState } from '../drug-state';
 import { Drug } from '../features/pharmacys/domain/drug';
 import { ProperCasePipe, QuantityStatusPipe } from '../pipes/drug-name-pipe';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -10,42 +10,19 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   styleUrls: ['./druglisting.css'],
   templateUrl: './druglisting.html',
 })
+// Druglisting component displays the list of available drugs and manages the selection of a drug.
 export class Druglisting {
-  readonly pharmacyService = inject(PHARMACY_SERVICE);
-  availableDrugs = signal<Drug[]>([]);
-  selectedDrug = linkedSignal<Drug[], Drug | null>({
-    source: () => this.availableDrugs(),
 
-    computation: (drugs, previous) => {
+  // Displays the currently selected drug from the drug state
+  readonly drugState = inject(DrugState);
+  // Signal for the list of available drugs
+  availableDrugs = this.drugState.drugs;
+  selectedDrug = this.drugState.selectedDrug;
 
-      const previousDrug = previous?.value;
-
-      // Keep the user's selection if it still exists
-      if (
-        previousDrug &&
-        drugs.some(drug => drug.id === previousDrug.id)
-      ) {
-        return previousDrug;
-      }
-
-      // Otherwise select the first drug
-      return drugs[0] ?? null;
-    }
-  });
-
-  constructor() {
-      
-   this.pharmacyService.getAllDrugs()
-      .subscribe((drugs: Drug[]) => {
-        console.log(drugs);
-        this.availableDrugs.set(drugs);
-      }); 
-
-  }
+constructor() {
+  this.drugState.loadDrugs();
+}
   selectDrug(drug: Drug): void {
-    if (drug.quantity === 0) {
-      return;
-    }
-    this.selectedDrug.set(drug);
+    this.drugState.selectDrug(drug);
   }
 }
