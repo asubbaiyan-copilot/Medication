@@ -1,9 +1,11 @@
 import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { PHARMACY_SERVICE } from '../features/pharmacys/services/pharmacy-services';
 import { Drug } from '../features/pharmacys/domain/drug';
+import { ProperCasePipe, QuantityStatusPipe } from '../pipes/drug-name-pipe';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
-  imports: [],
+  imports: [ProperCasePipe, QuantityStatusPipe, MatTooltipModule ],
   selector: 'app-druglisting',
   styleUrls: ['./druglisting.css'],
   templateUrl: './druglisting.html',
@@ -41,6 +43,9 @@ export class Druglisting {
 
   }
   selectDrug(drug: Drug): void {
+    if (drug.quantity === 0) {
+      return;
+    }
     this.selectedDrug.set(drug);
   }
 }

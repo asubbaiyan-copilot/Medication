@@ -5,20 +5,29 @@
 
   <div class="drug-list">
     @for (drug of availableDrugs(); track drug.id) {
-
+      <span class="drug-list"
+          [matTooltip]="drug.quantity <= 0
+            ? 'Cannot select because quantity is insufficient'
+            : ''"
+            [matTooltipDisabled]="drug.quantity !== 0"
+            >
       <button
         type="button"
         class="drug-button"
+        [disabled]="drug.quantity === 0"
         [class.selected]="selectedDrug()?.id === drug.id"
+        [class.out-of-stock]="drug.quantity === 0"
         (click)="selectDrug(drug)">
 
-        {{ drug.name }}
+        {{ drug.name }} 
+        {{ drug.quantity | quantityStatusPipe }}
 
         @if (selectedDrug()?.id === drug.id) {
           <span class="check">✓</span>
         }
 
       </button>
+      </span>
 
     } @empty {
 
@@ -38,11 +47,11 @@
       </span>
 
       <strong>
-        {{ drug.name }}
+        {{ drug.name  | properCase  }}
+        {{ drug.quantity | quantityStatusPipe }}
       </strong>
 
     </div>
-
   }
 
 </div>
