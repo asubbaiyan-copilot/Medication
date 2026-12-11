@@ -12,14 +12,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import {ReactiveFormsModule} from '@angular/forms';
 import { ContinentSearch } from './continent-search/continent-search'; 
-import { Druglisting } from './druglisting/druglisting';
+ 
 
 @Component({
   selector: 'app-home',
   standalone: true,
   templateUrl: './home.html',
   encapsulation: ViewEncapsulation.None,
-  imports: [ChildCounter, MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule, ContinentSearch, Druglisting],
+  imports: [ChildCounter, MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule, ContinentSearch],
   providers: [MyCounterService]
 })
 export class HomeComponent implements AfterViewInit{

@@ -3,20 +3,41 @@
   <h3>Available Drugs</h3>
   <p class="subtitle">Select a medication</p>
 
+  <div>
+    <p>Total medications: {{ totalDrugs() }}</p>
+    <p>Low stock medications: {{ lowStockDrugs().length }}</p>
+    <p>Out of stock medications: {{ outOfStockDrugs().length }}</p> 
+    <p>Visible medications: {{ visibleDrugs().length }}</p>
+  </div>
   <div class="drug-list">
-    @for (drug of availableDrugs(); track drug.id) {
+    @if (loading()) {
+      <p>Loading medications...</p>
+    } @else if (error()) {
+      <p class="error-message">{{ error() }}</p>
+    } @else {
+      @if (availableDrugs().length === 0) {
+        <p class="empty-message">
+          No medications available.
+        </p>
+      } 
+    <input
+      matInput
+      #searchInput
+      type="text"
+      placeholder="Search medications..."
+      (input)="onSearchTermChange(searchInput.value)"
+    />
+    @for (drug of filteredDrugs(); track drug.id) {
       <span class="drug-list"
-          [matTooltip]="drug.quantity <= 0
-            ? 'Cannot select because quantity is insufficient'
-            : ''"
-            [matTooltipDisabled]="drug.quantity !== 0"
-            >
+          [matTooltip]="getDrugTooltip(drug)"
+          (click)="selectDrug(drug)">
       <button
         type="button"
         class="drug-button"
         [disabled]="drug.quantity === 0"
         [class.selected]="selectedDrug()?.id === drug.id"
         [class.out-of-stock]="drug.quantity === 0"
+        [class.low-on-stock]="drug.quantity > 0 && drug.quantity <= 10"
         (click)="selectDrug(drug)">
 
         {{ drug.name }} 
@@ -29,13 +50,8 @@
       </button>
       </span>
 
-    } @empty {
-
-      <p class="empty-message">
-        No medications available.
-      </p>
-
     }
+  }
   </div>
 
   @if (selectedDrug(); as drug) {

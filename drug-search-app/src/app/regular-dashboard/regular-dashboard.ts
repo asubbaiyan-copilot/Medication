@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
+import { Druglisting } from '../druglisting/druglisting';
+ 
 @Component({
-  imports: [],
+  imports: [CommonModule, Druglisting],
   selector: 'app-regular-dashboard',
-  styleUrl: './regular-dashboard.css',
+  styleUrls: ['./regular-dashboard.css'],
   templateUrl: './regular-dashboard.html',
 })
 export class RegularDashboard {}

@@ -26,7 +26,7 @@
       "name": "Atorvastatin",
       "dose": "10 mg",
       "price": 14.4,
-      "quantity": 88
+      "quantity":1
     },
     {
       "id": "5",
@@ -89,28 +89,28 @@
       "name": "Sertraline",
       "dose": "20 mg",
       "price": 35.55,
-      "quantity": 60
+      "quantity": 9
     },
     {
       "id": "14",
       "name": "Pantoprazole",
       "dose": "25 mg",
       "price": 37.9,
-      "quantity": 77
+      "quantity": 7
     },
     {
       "id": "15",
       "name": "Metoprolol",
       "dose": "50 mg",
       "price": 40.25,
-      "quantity": 94
+      "quantity": 0
     },
     {
       "id": "16",
       "name": "Furosemide",
       "dose": "100 mg",
       "price": 42.6,
-      "quantity": 111
+      "quantity": 0
     },
     {
       "id": "17",
