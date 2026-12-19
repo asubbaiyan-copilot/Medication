@@ -39,10 +39,10 @@
         [class.out-of-stock]="drug.quantity === 0"
         [class.low-on-stock]="drug.quantity > 0 && drug.quantity <= 10"
         (click)="selectDrug(drug)">
-
+        {{drug.id}} =
         {{ drug.name }} 
-        {{ drug.quantity | quantityStatusPipe }}
-
+        ({{ drug.quantity }}) 
+      
         @if (selectedDrug()?.id === drug.id) {
           <span class="check">✓</span>
         }
@@ -65,6 +65,7 @@
       <strong>
         {{ drug.name  | properCase  }}
         {{ drug.quantity | quantityStatusPipe }}
+        {{ drug.quantity}}
       </strong>
 
     </div>

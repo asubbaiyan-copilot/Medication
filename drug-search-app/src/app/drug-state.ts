@@ -3,7 +3,7 @@ import { Drug } from "./features/pharmacys/domain/drug";
 import { PHARMACY_SERVICE } from "./features/pharmacys/services/pharmacy-services";
 
 
-// it is always at the rool level, meaning it is a singleton service available throughout the app
+// it is always at the rool level, meaning it is a singleton såervice available throughout the app
 // This service manages the state of the currently selected dru
 @Service()  
 /**
@@ -58,9 +58,13 @@ export class DrugState {
     // 3. Methods to update and read the state
 
     loadDrugs() {
-        this._loading.set(true);
-        this._error.set(null);
-        this.pharmacyService
+      // in memory check: if drugs are already loaded, no need to fetch again 
+       if(this._drugs().length >  0) {
+         return;  
+       }
+         this._loading.set(true);
+         this._error.set(null);
+         this.pharmacyService
            .getAllDrugs()
             .subscribe({ next: (drugs: Drug[]) => {
                 this._drugs.set(drugs);
@@ -74,28 +78,13 @@ export class DrugState {
           });
         }
   readonly selectedDrug = linkedSignal<Drug[], Drug | null>({
+  source: () => this._drugs(),
+  computation: (drugs, previous) =>
+    drugs.find(drug => drug.id === previous?.value?.id && drug.quantity > 0) ??
+    drugs.find(drug => drug.quantity > 0) ??
+    null,
+});
 
-    source: () => this._drugs(),
-
-    computation: (drugs, previous) => {
-
-      const previousDrug = previous?.value;
-
-      // Keep the user's selection if it still exists
-      if (
-        previousDrug &&
-        previousDrug.quantity > 0 &&
-        drugs.some(drug => 
-                drug.id === previousDrug.id 
-                && drug.quantity > 0 )
-      ) {
-        return previousDrug;
-      }
-
-      // Otherwise select the first drug
-      return drugs.find(drug => drug.quantity > 0) ?? null;
-    }
-  });
   selectDrug(drug: Drug): void {
 
     if (drug.quantity === 0) {
@@ -103,10 +92,15 @@ export class DrugState {
     }
     this.selectedDrug.set(drug);
   }
+
+
   setSearchTerm(term: string): void {
     this._searchTerm.set(term);
   }
+
+
   readonly selectedDrugTooltip = computed(() => {
+
   const drug = this.selectedDrug();
 
   if (!drug) {
@@ -132,4 +126,25 @@ export class DrugState {
 readonly selectedDrugName = computed(() =>
   this.selectedDrug()?.name ?? 'None'
 );
+
+// Retrieves a drug by its ID from the current list of drugs
+readonly GetDrugById = (id: string) => 
+  this._drugs().find(drug => drug.id === id) ?? null;
+
+addDrug(newDrug: Drug): void {
+  this._drugs.update(drugs => [...drugs, newDrug]);
+}
+
+updateDrug(updated: Drug): boolean {
+
+  console.log('Updating drug:', updated); 
+  if (!this.GetDrugById(updated.id)) return false;
+
+  this._drugs.update(drugs =>
+    drugs.map(drug => drug.id === updated.id ? updated : drug)
+  );
+  console.log('Updated drugs:', this._drugs());
+  return true;
+}
+
 }

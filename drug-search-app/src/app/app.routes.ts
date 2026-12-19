@@ -101,13 +101,13 @@ export const routes: Routes = [
   },
   
   {
-    path: 'view-menu',
-    title: 'View Menu',
-    loadComponent: () => import('./view-menu/view-menu').then(m => m.ViewMenu)
-  },
+    path: 'drug-management',
+    title: 'Manage Drugs',
+    loadComponent: () => import('./admin-dashboard/admin-dashboard').then(m => m.AdminDashboard)
+  },  
   {
-    path: 'dashboard',
-    title: 'Dashboard',
+    path: 'drug-listing',
+    title: 'Drug Listing',
     loadChildren: () => import('./drug.routes').then(m => m.DASHBOARD_ROUTES)
   },
     {
