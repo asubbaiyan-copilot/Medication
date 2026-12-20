@@ -110,6 +110,11 @@ export const routes: Routes = [
     title: 'Drug Listing',
     loadChildren: () => import('./drug.routes').then(m => m.DASHBOARD_ROUTES)
   },
+  {
+    path: 'statelearn',
+    title: 'State Learn',
+    loadComponent: () => import('./state-learn/state-learn').then(m => m.StateLearn)
+  },
     {
     path: '**',
     loadComponent: () => import('./not-found/not-found').then(m => m.NotFoundComponent)

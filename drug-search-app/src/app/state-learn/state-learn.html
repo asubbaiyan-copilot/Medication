@@ -1,0 +1,13 @@
+<p>state-learn works!</p>
+<p>Order Type: {{ orderType() }}</p>
+<button (click)="setOrderType('delivery')">Delivery</button>
+<button (click)="setOrderType('pickup')">Pickup</button>
+<p>Shipping: {{ shipping() }}</p>
+<button (click)="setShipping('linked delivery address')">Linked Delivery Address</button>
+<button (click)="setShipping('linking Pickup location')">Linking Pickup Location</button>
+<button (click)="setShipping('standard')">Standard</button>
+<button (click)="setShipping('none')">None</button>
+
+<div>
+    <input type="text" [value]="shipping()" (input)="setShipping($event.target.value)" />
+</div>
