@@ -1,13 +1,25 @@
-<p>state-learn works!</p>
-<p>Order Type: {{ orderType() }}</p>
-<button (click)="setOrderType('delivery')">Delivery</button>
-<button (click)="setOrderType('pickup')">Pickup</button>
-<p>Shipping: {{ shipping() }}</p>
-<button (click)="setShipping('linked delivery address')">Linked Delivery Address</button>
-<button (click)="setShipping('linking Pickup location')">Linking Pickup Location</button>
-<button (click)="setShipping('standard')">Standard</button>
-<button (click)="setShipping('none')">None</button>
+<fieldset>
+  <legend>Name</legend>
 
-<div>
-    <input type="text" [value]="shipping()" (input)="setShipping($event.target.value)" />
-</div>
+  <mat-form-field appearance="outline">
+    <mat-label>First name</mat-label>
+    <input matInput type="text" name="firstName"
+           autocomplete="given-name" [(ngModel)]="firstName" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Last name</mat-label>
+    <input matInput type="text" name="lastName"
+           autocomplete="family-name" [(ngModel)]="lastName" />
+  </mat-form-field>
+
+   <mat-form-field appearance="outline">
+    <mat-label>complex name changes</mat-label>
+    <input matInput type="text" name="complexName"
+           autocomplete="off" [(ngModel)]="complexName" />
+  </mat-form-field>
+
+
+  <p>Full name: {{ fullName() }}</p>
+  <p>Complex name: {{ complexName() }}</p>
+</fieldset>

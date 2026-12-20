@@ -1,19 +1,34 @@
 import { Component, computed, linkedSignal, signal } from '@angular/core';
-
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 
 type OrderType = 'delivery' | 'pickup' | 'none';
 type Shipping = 'linked delivery address' | 'linking Pickup location' | 'standard' | 'none';
 
 @Component({
-  imports: [],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule],
   selector: 'app-state-learn',
   styleUrls: ['./state-learn.css'],
   templateUrl: './state-learn.html',
 })
 
 export class StateLearn {
- 
+  firstName = signal('');
+  lastName = signal('');
+  readonly fullName = computed(() => `${this.firstName()} ${this.lastName()}`); 
+
+  readonly complexName = linkedSignal({
+    source: () => {
+      return ({
+        first: this.firstName(),
+        last: this.lastName()
+      });
+    },
+    computation: ({first, last }) => `${first} ${last}`
+  });
+
   readonly orderType = signal<OrderType>('delivery');
   readonly cshipping = computed(() => {
     return this.shipping();
@@ -40,5 +55,6 @@ export class StateLearn {
   }
   setShipping(value: string) :void {
     this.shipping.set(value);
+    this.firstName.set('Firstname set here and updated');
   }
 }
