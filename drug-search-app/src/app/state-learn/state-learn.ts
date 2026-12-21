@@ -2,21 +2,25 @@ import { Component, computed, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { AppNameInput } from '../app-name-input/app-name-input';
+import { AppWeatherConverter } from '../app-weather-converter/app-weather-converter';
 
 
 type OrderType = 'delivery' | 'pickup' | 'none';
 type Shipping = 'linked delivery address' | 'linking Pickup location' | 'standard' | 'none';
 
 @Component({
-  imports: [FormsModule, MatFormFieldModule, MatInputModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, AppNameInput, AppWeatherConverter],
   selector: 'app-state-learn',
   styleUrls: ['./state-learn.css'],
   templateUrl: './state-learn.html',
 })
 
 export class StateLearn {
+
   firstName = signal('');
   lastName = signal('');
+  fahrenheit = signal(32);
   readonly fullName = computed(() => `${this.firstName()} ${this.lastName()}`); 
 
   readonly complexName = linkedSignal({

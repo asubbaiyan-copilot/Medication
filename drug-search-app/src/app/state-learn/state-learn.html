@@ -22,4 +22,9 @@
 
   <p>Full name: {{ fullName() }}</p>
   <p>Complex name: {{ complexName() }}</p>
+
+  <app-app-name-input caption="First Name" [(value)]="firstName"/>
+  <app-app-name-input caption="Last Name" [(value)]="lastName"/>
+  <app-app-weather-converter [(value)]="fahrenheit"></app-app-weather-converter>
+
 </fieldset>

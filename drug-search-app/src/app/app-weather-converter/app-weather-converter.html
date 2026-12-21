@@ -1,0 +1,15 @@
+<mat-button-toggle-group [(ngModel)]="unit" name="unit" aria-label="Temperature unit">
+  <mat-button-toggle value="C">Celsius</mat-button-toggle>
+  <mat-button-toggle value="F">Fahrenheit</mat-button-toggle>
+</mat-button-toggle-group>
+
+<label>
+  Temperature (°{{ unit() }})
+  <input
+    #temperatureInput
+    type="number"
+    step="any"
+    [value]="displayTemperature()"
+    (change)="setTemperature(temperatureInput.valueAsNumber)"
+  />
+</label>
