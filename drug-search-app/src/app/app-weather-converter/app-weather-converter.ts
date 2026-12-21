@@ -1,4 +1,4 @@
-import { Component, signal, computed, linkedSignal, model } from '@angular/core';
+import { Component, signal, computed, linkedSignal, model, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -10,6 +10,20 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
   templateUrl: './app-weather-converter.html',
 })
 export class AppWeatherConverter {
+
+  constructor() {
+    effect(() => {
+      console.log(`Temperature: ${this.displayTemperature()}`);
+    });
+    effect(() => {
+      console.log(`Unit: ${this.unit()}`);
+    });
+    effect(() => {
+      console.log(`Celsius: ${this.celsius()}`);
+    });
+  }
+
+  
 
   readonly value = model(0);
   readonly unit = signal<'C' | 'F'>('C');
