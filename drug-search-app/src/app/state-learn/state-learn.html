@@ -25,6 +25,9 @@
 
   <app-app-name-input caption="First Name" [(value)]="firstName"/>
   <app-app-name-input caption="Last Name" [(value)]="lastName"/>
-  <app-app-weather-converter [(value)]="fahrenheit"></app-app-weather-converter>
+  <app-app-weather-converter [(value)]="fahrenheit" [DrugId]="'someDrugId'"></app-app-weather-converter>
+  <mat-button-toggle (click)="stateCheck.set(fullName())">Set State Check</mat-button-toggle>
 
+  <app-app-inout [Id]="stateCheck()" (clearequest)="stateCheck.set('')" 
+                                     (UpperRequested)="stateCheck.set($event)"></app-app-inout>
 </fieldset>

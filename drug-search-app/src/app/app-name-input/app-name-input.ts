@@ -13,4 +13,6 @@ export class AppNameInput {
   readonly caption = input('Name');
   // model gets both value from the parent component and updates it when changed
   readonly value = model('');
+
+
 }
