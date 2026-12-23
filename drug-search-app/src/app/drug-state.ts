@@ -1,7 +1,6 @@
 import { linkedSignal, Service, signal, Signal, inject, computed, DestroyRef } from "@angular/core";
 import { Drug } from "./features/pharmacys/domain/drug";
 import { PHARMACY_SERVICE } from "./features/pharmacys/services/pharmacy-services";
-import { time } from "console";
 import { finalize, switchMap, timer } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
@@ -132,9 +131,14 @@ readonly selectedDrugName = computed(() =>
   this.selectedDrug()?.name ?? 'None'
 );
 
+ readonly drugBId = computed(() =>
+    new Map(this._drugs().map(drug => [drug.id, drug]))
+);
+
 // Retrieves a drug by its ID from the current list of drugs
 readonly GetDrugById = (id: string) => 
-  this._drugs().find(drug => drug.id === id) ?? null;
+  this.drugBId().get(id) ?? null;
+ 
 
 addDrug(newDrug: Drug): void {
   this._drugs.update(drugs => [...drugs, newDrug]);
