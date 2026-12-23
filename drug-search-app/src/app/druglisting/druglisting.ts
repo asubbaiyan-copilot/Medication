@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { DrugState } from '../drug-state';
 import { Drug } from '../features/pharmacys/domain/drug';
 import { ProperCasePipe, QuantityStatusPipe } from '../pipes/drug-name-pipe';
@@ -34,8 +34,13 @@ export class Druglisting {
   readonly filteredDrugs = this.drugState.filteredDrugs;
   readonly selectedDrugTooltip = this.drugState.selectedDrugTooltip;
 
+  private readonly destroyRef = inject(DestroyRef);
+  
 constructor() {
-  this.drugState.loadDrugs();
+  this.destroyRef.onDestroy(() => {
+    console.log('Druglisting component destroyed');
+  });
+  this.drugState.loadDrugs(this.destroyRef);
 }
   selectDrug(drug: Drug): void {
     this.drugState.selectDrug(drug);

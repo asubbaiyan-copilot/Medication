@@ -1,4 +1,5 @@
 <fieldset>
+  <p>Number of drugs: {{ loadDrugState() }}</p>
   <legend>Name</legend>
 
   <mat-form-field appearance="outline">
@@ -28,6 +29,7 @@
   <app-app-weather-converter [(value)]="fahrenheit" [DrugId]="'someDrugId'"></app-app-weather-converter>
   <mat-button-toggle (click)="stateCheck.set(fullName())">Set State Check</mat-button-toggle>
 
-  <app-app-inout [Id]="stateCheck()" (clearequest)="stateCheck.set('')" 
+  <app-app-inout [Id]="stateCheck()"  value="someValue"
+                                     (clearequest)="stateCheck.set('')" 
                                      (UpperRequested)="stateCheck.set($event)"></app-app-inout>
 </fieldset>

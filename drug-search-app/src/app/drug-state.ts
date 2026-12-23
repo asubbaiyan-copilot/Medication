@@ -1,6 +1,9 @@
-import { linkedSignal, Service, signal, Signal, inject, computed } from "@angular/core";
+import { linkedSignal, Service, signal, Signal, inject, computed, DestroyRef } from "@angular/core";
 import { Drug } from "./features/pharmacys/domain/drug";
 import { PHARMACY_SERVICE } from "./features/pharmacys/services/pharmacy-services";
+import { time } from "console";
+import { finalize, switchMap, timer } from "rxjs";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 
 // it is always at the rool level, meaning it is a singleton såervice available throughout the app
@@ -57,16 +60,18 @@ export class DrugState {
 
     // 3. Methods to update and read the state
 
-    loadDrugs() {
+    loadDrugs(owner: DestroyRef) :void{
       // in memory check: if drugs are already loaded, no need to fetch again 
        if(this._drugs().length >  0) {
          return;  
        }
          this._loading.set(true);
          this._error.set(null);
-         this.pharmacyService
-           .getAllDrugs()
-            .subscribe({ next: (drugs: Drug[]) => {
+         timer(1000).pipe(
+           switchMap(() => this.pharmacyService.getAllDrugs()),
+           takeUntilDestroyed(owner),
+           finalize(() => this._loading.set(false))
+         ).subscribe({ next: (drugs: Drug[]) => {
                 this._drugs.set(drugs);
                 this._loading.set(false);
             }, error: (error: any) => {

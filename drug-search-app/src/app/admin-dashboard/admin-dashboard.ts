@@ -1,4 +1,4 @@
-import { Component, inject, type OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, type OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormsModule,
@@ -30,6 +30,7 @@ import type { Drug } from '../features/pharmacys/domain/drug';
 export class AdminDashboard implements OnInit {
   readonly drugState = inject(DrugState);
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
 
   selectedDrug: Drug | null = null;
   editing = false;
@@ -65,7 +66,7 @@ export class AdminDashboard implements OnInit {
 
   ngOnInit(): void {
     if (!this.drugState.loading() && this.drugState.totalDrugs() === 0) {
-      this.drugState.loadDrugs();
+      this.drugState.loadDrugs(this.destroyRef);
     }
   }
 
